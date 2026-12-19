@@ -84,7 +84,7 @@ Caption:
 ```
 Macet vs truk sapi mogok. Kamu pilih yang mana? 🐄
 Detail kecil bikin cerita lebih dipercaya. Tapi jangan ngarang ya 😅
-#caracerita #storytelling #komunikasi #fyp #fypindonesia #belajardisosmed #kantor #telat
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #kantor #edukasi #caracerita
 ```
 YouTube Shorts title: `Kenapa "Macet" Nggak Dipercaya, tapi "Truk Sapi Mogok" Langsung Dipercaya? #shorts`
 
