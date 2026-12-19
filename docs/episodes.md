@@ -74,12 +74,28 @@ Ternyata otak kita emang cuma ingat puncak dan akhirnya.
 ```
 Pinned: `Sumber: Kahneman dkk. (1993), Psychological Science · Redelmeier, Katz & Kahneman (2003), Pain`
 
-## Ep 6: candidates (not chosen yet)
+## Ep 6: "Alasan Telat"
 
-1. **Alasan telat** (recommended): "macet" vs "ada truk sapi mogok di flyover". Bell & Loftus (1989): small specific details make testimony more believable. Lesson: use true specific details.
+Quiz hook from frame 0: "Kamu telat ke kantor. Alasan mana yang bikin bosmu percaya?" Card A "Maaf, Pak, macet." vs card B "…ada truk sapi mogok di flyover. Sapinya sampai turun ke jalan." Almost everyone picks B, though neither can be proven. Cafe scene: Raka's "Sori, macet" gets roasted, Bayu's detailed ojol dead-end story is believed. Proof: Bell & Loftus (1989) mock trial, where a witness who mentioned a trivial detail was believed more and the defendant was found guilty more often. Thought clouds (foggy "macet" vs a vivid cow truck), then the boss's chat: "macet" crossed out, a flat tire with a photo accepted, "UFO di Monas" gets "Fotonya mana?". Lesson: give one detail people can picture, but a true one. Loops back to the quiz. First episode with meme sound effects (see `playbook/sfx/`). Footage: one traffic-jam clip inside card A. 65.3 s.
+
+Built after the skip-rate data: Ep 1 and 2 (about 20% skip) opened by testing the viewer; Ep 3 and Ep 5 (about 40%) opened with a statement.
+
+Caption:
+```
+Macet vs truk sapi mogok. Kamu pilih yang mana? 🐄
+Detail kecil bikin cerita lebih dipercaya. Tapi jangan ngarang ya 😅
+#caracerita #storytelling #komunikasi #fyp #fypindonesia #belajardisosmed #kantor #telat
+```
+YouTube Shorts title: `Kenapa "Macet" Nggak Dipercaya, tapi "Truk Sapi Mogok" Langsung Dipercaya? #shorts`
+
+Pinned: `Sumber: Bell, B. E., & Loftus, E. F. (1989). Trivial persuasion in the courtroom: The power of (a few) minor details. Journal of Personality and Social Psychology, 56(5), 669–679.`
+
+## Ep 7: candidates (not chosen yet)
+
+1. **Kenapa selalu tiga** (recommended): Shu & Carlson (2014), three claims persuade best and a fourth makes people suspicious. Everyday version: an online-shop quiz or being praised for six things.
 2. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking. Lesson: leave room to imagine.
-3. **Dipuji 6 hal, malah curiga**: Shu & Carlson (2014), three claims persuade best. Lesson: stop at three.
-4. **Tumpahin minum di kencan pertama**: pratfall effect (Aronson, 1966); uneven replications, save for later.
+3. **Jatuh dulu baru bangkit**: story shapes, Reagan et al. (2016); a flat "bad day" story vs the same events told as fall and recovery.
+4. **Tumpahin minum di kencan pertama**: pratfall effect (Aronson, 1966); uneven replications, word it carefully.
 
 ## Original 9-episode plan (for reference)
 

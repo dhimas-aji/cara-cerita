@@ -25,6 +25,7 @@ Every episode folder works the same way:
 - **Absolute paths.** The scripts expect this folder's contents at `/home/user/<folder-name>/`. The quickest fix is to copy or symlink each folder there. Otherwise, edit the `/home/user/...` paths in the `build.py`, `brand/` and `tts/` scripts.
 - **Fonts.** The pages load Archivo, Archivo Black, Caveat, Courier Prime, Inter (and Poppins, Playfair Display, UnifrakturMaguntia in the early tests) from `vox-motion/node_modules/@fontsource/...`. Run `npm install` in `vox-motion` and `kurz-motion` to restore them, or copy `fonts/@fontsource` into those `node_modules` folders. All of them are under the SIL Open Font License; each package's `LICENSE` is included.
 - **Footage frames.** Run `bash footage/extract_frames.sh` to rebuild every `<episode>/foot/<name>/` frame folder from the clips in `footage/`. The output was checked against the originals: same frames, identical pixels. ep01b's bedroom and office cuts need three Mixkit clips over 20 MB that are not in git; the script says which.
+- **Sound effects.** From Episode 6 on, `audio.py` loads meme sounds from `/home/user/sfx/clean/`. They're in this repo at `playbook/sfx/sounds/`; link that folder there (`mkdir -p /home/user/sfx && ln -s "$PWD/playbook/sfx/sounds" /home/user/sfx/clean` from the repo root) or edit the path in `S()`.
 - **Tools.** Node with Playwright and Chromium, Python 3 with numpy, scipy and soundfile, and ffmpeg.
 
 ## Folders
@@ -47,6 +48,7 @@ Every episode folder works the same way:
 | `ep05k/` | Kurzgesagt-style hook test for Episode 5, rejected |
 | `ep05o/` | Episode 5 option: Bintang 2 (ojol) |
 | `ep05m/` | Episode 5 option: Akhir yang Pahit (breakup) |
+| `ep06/` | Episode 6 (Alasan Telat): quiz hook, meme sound effects, loop format |
 | `tts/` | Voice scripts, timing files and ElevenLabs line MP3s per episode. `el/` is the Indah take, `*/angga/` are voice samples |
 | `footage/` | Mixkit stock clips: `hd/` are the 720p/1080p sources, `prev/` are 360p previews of candidates; `extract_frames.sh` rebuilds the frame folders |
 | `fonts/` | The webfont files the pages use |

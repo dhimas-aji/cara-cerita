@@ -35,3 +35,5 @@ ex ep05o/foot/ice    "$HD/51941-720.mp4" 2.4 3.6 "fps=30,crop=706:720:287:0,scal
 ex ep05o/foot/rain   "$HD/7482-720.mp4"  1.0 3.6 "fps=30,crop=1000:720:140:0,scale=780:560"
 ex ep05m/foot/monitor "$S/footage/hd49226.mp4" 1.0 3.6 "fps=30,crop=1000:720:200:0,scale=780:560"
 ex ep05m/foot/window  "$S/footage/hd21144.mp4" 2.0 3.6 "fps=30,crop=1000:720:140:0,scale=780:560"
+# Episode 6: the traffic jam inside card A
+ex ep06/foot/jam     "$HD/36371-720.mp4" 1.0 5.0 "fps=30,crop=1008:720:40:0,scale=840:600"
