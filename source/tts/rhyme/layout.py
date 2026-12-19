@@ -1,9 +1,9 @@
 import json, soundfile as sf
 S = json.load(open('script.json'))
 # gap before each line (s); hook lines leave room for the image cuts
-gaps = [0.05, 0.3, 0.95, 0.35]
+gaps = [0.05, 0.3, 0.95, 0.35, 0.45, 0.4, 0.45, 0.3, 0.45, 0.35, 0.4, 0.45, 0.35]
 t = 0; out = []
-USE = [0,1,2,3]
+USE = list(range(13))
 for k, i in enumerate(USE):
     txt = S[i]
     d = sf.info(f'v2/s{i:02d}.wav').duration

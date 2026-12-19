@@ -145,10 +145,24 @@ YouTube Shorts title: `Satu Kata Ini Bikin Orang Ngebolehin Kamu Nyelak 🖨️ 
 
 Pinned: `Sumber: Langer, Blank & Chanowitz (1978), "The mindlessness of ostensibly thoughtful action", Journal of Personality and Social Psychology 36(6), 635–642 · aturan "but/therefore" dari Trey Parker & Matt Stone (kelas NYU, 2011).`
 
+## Ep 9: "Kedengarannya Bener"
+
+Rhyme as reason. A 14-second truck hook was approved first (a flat "two text cards" version was rejected as visually boring). Frame 0: a highway, two hand-painted trucks seen from behind, truck A "Mau untung, jangan murung", truck B "Mau untung, jangan sedih". "Cepet. Truk mana yang lebih bener?" The trucks take turns pulling ahead on a 1-2-3 countdown; votes rain on A; "murung = sedih", SAMA PERSIS; "-ung" endings underlined, BERIMA. McGlone & Tofighbakhsh (2000): "Woes unite foes" vs "Woes unite enemies", the rhyming one rated more accurate. Why: processing fluency, shown as truck A racing up a smooth road into a brain while truck B bounces on a dirt road (KERASA BENER). The O.J. Simpson trial: "If it doesn't fit, you must acquit", a glove that won't fit, the jury, BEBAS. Rhymes in daily life: a slogan, a pantun, a truck tailgate ("Pulang malu, tak pulang rindu"), then an online-shop caption "Pesan sekarang, besok datang" beating "besok sampai". The good news: reminded to separate "sounds nice" from "true", the effect disappears (bars equalize, HILANG). Ends on the road: "Ini bener, atau cuma berima?" then "truk mana yang tadi kamu pilih?" and loops. 63 s.
+
+Caption:
+```
+Truk A atau truk B, mana yang lebih bener? 🚚
+Jawabanmu mungkin cuma gara-gara rima.
+
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #tulisanbelakangtruk #edukasi #caracerita
+```
+YouTube Shorts title: `Truk Mana yang Lebih Bener? Otakmu Ketipu Rima 🚚 #shorts`
+
+Pinned: `Sumber: McGlone & Tofighbakhsh (2000), "Birds of a feather flock conjointly (?): Rhyme as reason in aphorisms", Psychological Science 11(5), 424–428 · sidang O.J. Simpson, Los Angeles, 1995.`
+
 ## Next: candidates
 
-1. **Kedengarannya bener** (rhyme as reason): McGlone & Tofighbakhsh (2000), rhyming sayings rated more accurate. Draft script in `docs/scripts/kedengarannya-bener.md`; its O.J. Simpson example may need a local swap.
-2. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
+1. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
 
 ## Original 9-episode plan (for reference)
 

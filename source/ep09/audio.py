@@ -341,21 +341,73 @@ def applause(at, d=1.8, g=0.05, n=60):
         x = at + rng.random() * d
         place(sfx, clap(), x, g * (0.5 + rng.random()) * min(1, (at + d - x) / 0.6), rng.uniform(-0.7, 0.7))
 S_ = A + [DUR + 99] * 20
-s0, s1, s2, s3 = S_[:4]
+s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12 = S_[:13]
+TAIL = s11 - 0.3
 def safe(at): return 0 <= at < DUR - 0.05
 _place = place
 def place(buf, x, at, gain=1.0, pan=0.0):
     if safe(at): _place(buf, x, at, gain, pan)
-# ---- rhyme hook ----
-for k in range(2): place(sfx, pop(800 + 200 * k, 320, 0.12), s0 + 0.75 + k * 0.25, 0.14)
-meme('camera_flash', 0.02, 0.16)
-for x in (s1 + 0.85, s1 + 1.63): place(sfx, tick(), x, 0.24); place(sfx, pop(1000, 420, 0.1), x, 0.1)
+def engine_bed(a, b, g):  # low diesel rumble with a slow wobble
+    d = b - a
+    if d <= 0: return
+    t = t_(d); x = lp(noise(d), 90) * (1 + 0.3 * np.sin(2 * np.pi * 7 * t)) + 0.4 * np.sin(2 * np.pi * 48 * t) * (1 + 0.5 * np.sin(2 * np.pi * 11 * t))
+    env = np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.3)
+    place(sfx, x * env / (np.abs(x).max() + 1e-9), a, g)
+def horn(d=0.5):
+    t = t_(d); x = (np.sign(np.sin(2 * np.pi * 330 * t)) + np.sign(np.sin(2 * np.pi * 415 * t))) * 0.5
+    return lp(x, 2500) * np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.06)
+# ---- hook: the trucks ----
+engine_bed(0, s4 - 0.35, 0.05)
+place(sfx, horn(0.35), 0.08, 0.06, -0.3)
+for k in range(2): place(sfx, pop(800 + 200 * k, 320, 0.12), s0 + 0.75 + k * 0.25, 0.12)
+for x in (s1 + 0.85, s1 + 1.63): place(sfx, tick(), x, 0.24); place(sfx, swoosh(0.4, 400, 2200), x, 0.08)
 place(sfx, tick(), Bn[1] + 0.35, 0.26); place(sfx, thud(70, 0.5), Bn[1] + 0.35, 0.12)
 for k in range(14): place(sfx, pop(900 + 40 * k, 380, 0.08), s2 + 0.15 + k * 0.07, 0.06, -0.6 + 0.09 * k)
 place(sfx, gliss(500, 200, 0.5), s2 + 1.85, 0.05); hl(s2 + 2.0)
 meme('vine_boom', s2 + 2.98, 0.32, hit=0.12); stampfx(s2 + 2.98, 0.2)
 hl(s3 + 1.3); place(sfx, marker(0.35), s3 + 1.35, 0.12)
 meme('rizz', s3 + 1.9, 0.24, 0.2)
+# ---- the study ----
+wh(s4 - 0.35, 0.2); paper(s4 + 0.15)
+place(sfx, receive(), s4 + 0.4, 0.08)
+place(sfx, pop(900, 350, 0.12), s4 + 1.44, 0.13); place(sfx, pop(1000, 400, 0.12), s4 + 1.7, 0.13)
+place(sfx, tape_slap(), s4 + 2.65, 0.14); place(sfx, tape_slap(), s4 + 3.7, 0.12)
+place(sfx, gliss(300, 700, 0.7), s4 + 4.55, 0.05); meme('right', s4 + 5.3, 0.24, 0.2)
+# ---- the brain: smooth road vs bumpy road ----
+wh(s5 - 0.35, 0.2)
+engine_bed(s5 - 0.2, s6 - 0.35, 0.04)
+place(sfx, swoosh(1.6, 300, 2600, 0.6), s5 + 0.5, 0.16, -0.3); place(sfx, swoosh(1.6, 300, 2600, 0.6), s5 + 3.65, 0.14, -0.3)
+for k in range(16): place(sfx, knock(160 + 30 * (k % 3)), s5 + 0.5 + k * 0.33, 0.035, 0.4)
+place(sfx, pop(800, 320, 0.12), s5 + 0.6, 0.12); place(sfx, pop(600, 260, 0.12), s5 + 1.75, 0.12)
+meme('right', s5 + 5.0, 0.24); place(sfx, chime([84, 88, 91]), s5 + 5.05, 0.04)
+# ---- the courtroom ----
+wh(s6 - 0.35, 0.2); paper(s6 + 0.1)
+place(sfx, knock(140), s6 + 1.0, 0.18); place(sfx, knock(140), s6 + 1.18, 0.18)
+place(sfx, pop(900, 350, 0.12), s6 + 3.3, 0.13); hl(s6 + 3.6); hl(s6 + 4.75)
+meme('metal_riser', s6 + 5.3 - 1.42, 0.14)
+place(sfx, pop(700, 300, 0.12), s7, 0.12)
+for k in range(5): place(sfx, marker(0.12), s7 + 0.35 + k * 0.35, 0.05)
+meme('wrong', s7 + 0.9, 0.2, hit=0.07)
+for k in range(12): place(sfx, pop(1000 + 30 * k, 420, 0.08), s7 + 2.39 + k * 0.05, 0.05, -0.5 + 0.09 * k)
+place(sfx, knock(120), s7 + 3.3, 0.24); meme('bass_impact', s7 + 3.38, 0.32); stampfx(s7 + 3.38, 0.2)
+# ---- everyday rhymes and the shop ----
+wh(s8 - 0.35, 0.2)
+for d in (0.5, 1.5, 2.6): place(sfx, pop(850, 340, 0.12), s8 + d, 0.13)
+hl(s8 + 3.98); meme('rizz', s8 + 4.1, 0.2, -0.2)
+wh(s9 - 0.15, 0.16); place(sfx, pop(1000, 400, 0.12), s9 + 0.1, 0.12)
+place(sfx, receive(), s9 + 1.33, 0.09); hl(s9 + 2.3)
+place(sfx, tape_slap(), s9 + 3.3, 0.14); meme('right', s9 + 3.35, 0.2, 0.2)
+place(sfx, marker(0.3), s9 + 4.0, 0.1)
+# ---- the good news ----
+meme('camera_flash', s10 - 0.1, 0.16)
+place(sfx, pop(700, 300, 0.12), s10 + 0.97, 0.12)
+place(sfx, gliss(700, 400, 0.6), s10 + 4.57, 0.05)
+meme('fail', s10 + 4.6, 0.2); stampfx(s10 + 4.6, 0.2)
+# ---- back on the road (loops into frame 0) ----
+meme('camera_flash', TAIL, 0.16)
+engine_bed(TAIL, DUR, 0.05)
+hl(s11 + 4.2)
+
 PROG = [(29, [60, 64, 65, 69]), (28, [59, 62, 64, 67]), (26, [57, 60, 62, 65]), (24, [55, 59, 60, 64])]
 MEL = [[77, 76, 72, None], [76, 74, 71, None], [74, 72, 69, None], [72, 71, 67, 64]]
 def chord_bar(st, b, beat, end, mel=False):
@@ -379,7 +431,8 @@ def chord_bar(st, b, beat, end, mel=False):
 
 
 
-SECT = [(0.0, DUR, 1, True)]
+SECT = [(0.0, A[4] - 0.35, 1, True), (A[4] - 0.35, A[6] - 0.35, 0, False), (A[6] - 0.35, A[8] - 0.35, 1, False), (A[8] - 0.35, A[10] - 0.1, 2, True),
+        (A[10] - 0.1, TAIL, 0, False), (TAIL, DUR, 1, True)]
 b = 0
 for a, e, lvl, mel in SECT:
     st = a

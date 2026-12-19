@@ -52,6 +52,7 @@ Every episode folder works the same way:
 | `ep07/` | Shelved alternate for Episode 7 (Wajah yang Sama): Kuleshov effect, fully illustrated; not posted |
 | `ep07b/` | Episode 7 (Hitung Operan): inattentional blindness; rejected as too obvious, not posted |
 | `ep08/` | Episode 8 (Satu Kata): "karena" (Langer 1978) + the tapi/makanya story rule, quiz hook, loops |
+| `ep09/` | Episode 9 (Kedengarannya Bener): rhyme as reason, truck-slogan hook, loops (voice in `tts/rhyme`) |
 | `tts/` | Voice scripts, timing files and ElevenLabs line MP3s per episode. `el/` is the Indah take, `*/angga/` are voice samples |
 | `footage/` | Mixkit stock clips: `hd/` are the 720p/1080p sources, `prev/` are 360p previews of candidates; `extract_frames.sh` rebuilds the frame folders |
 | `fonts/` | The webfont files the pages use |

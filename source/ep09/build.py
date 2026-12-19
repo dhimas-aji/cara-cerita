@@ -21,7 +21,7 @@ html = f'''<!DOCTYPE html>
 const LOGO_P={json.dumps([l.strip() for l in open('/home/user/brand/logo.svg').read().split(chr(10)) if l.strip().startswith('<path')])};
 {open('_utils.js').read()}
 {open('/home/user/brand/brand.js').read()}
-{open('main.js').read().replace('INCLUDE_RIG', open('_rig.js').read())}
+{open('main.js').read().replace('INCLUDE_RIG', open('_rig.js').read()).replace('INCLUDE_HELPERS', open('helpers.js').read())}
 </script></body></html>'''
 open('index.html','w').write(html)
 print(len(html))
