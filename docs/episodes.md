@@ -90,12 +90,28 @@ YouTube Shorts title: `Kenapa "Macet" Nggak Dipercaya, tapi "Truk Sapi Mogok" La
 
 Pinned: `Sumber: Bell, B. E., & Loftus, E. F. (1989). Trivial persuasion in the courtroom: The power of (a few) minor details. Journal of Personality and Social Psychology, 56(5), 669–679.`
 
-## Ep 7: candidates (not chosen yet)
+## Ep 7: "Wajah yang Sama"
 
-1. **Kenapa selalu tiga** (recommended): Shu & Carlson (2014), three claims persuade best and a fourth makes people suspicious. Everyday version: an online-shop quiz or being praised for six things.
-2. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking. Lesson: leave room to imagine.
-3. **Jatuh dulu baru bangkit**: story shapes, Reagan et al. (2016); a flat "bad day" story vs the same events told as fall and recovery.
-4. **Tumpahin minum di kencan pertama**: pratfall effect (Aronson, 1966); uneven replications, word it carefully.
+Built after Ep 6's retention graph: it lost about 40% in the first 3 seconds (Ep 1 and 2: 12–20%) but held the middle about as well and kept 20% to the end. Two later drops lined up with the quiz answer (about 18 s) and the study introduction (about 35 s). So this one makes the viewer experience the effect in the first seconds, opens a new question before closing the old one, and leads the research with its result.
+
+The Kuleshov effect. Hook from frame 0: a bowl of bakso, then a neutral face: "Coba tebak. Dia lagi ngerasain apa?" "Lapar, ya?" Then a funeral flower board ("Turut Berduka Cita") and the same face ("Sedih"), a kitten in a box and the same face ("Gemes"). Reveal: the three faces slide together and match exactly, SAMA PERSIS. "Trik ini udah ngebohongin penonton dari 100 tahun lalu": a sepia cinema, Lev Kuleshov's film strip (soup, coffin, girl with a teddy bear, each followed by the same face), the audience praising the acting. "Rekamannya udah hilang" (HILANG), then the 2016 replication (EFEKNYA ADA). Everyday version: the same "Oke." from Dinda after "Aku udah di depan rumahmu" (AMAN) and after "Maaf, aku lupa ulang tahunmu" (BAHAYA). Formula card: SEBELUMNYA + YANG KAMU TUNJUKIN = YANG ORANG RASAIN. Telling Mom about a motorbike crash with and without "aku nggak apa-apa" first. Ends "Nggak percaya? Coba lagi." and loops to the bakso. Fully illustrated (the stock-footage site blocked automated downloads). 68.7 s.
+
+Caption:
+```
+Wajahnya sama persis. Kok kamu lihat lapar, sedih, terus gemes? 🍜😢🐱
+Yang kamu taruh sebelumnya nentuin rasanya.
+
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #film #edukasi #caracerita
+```
+YouTube Shorts title: `Wajahnya Sama Persis, Kok Kelihatan Lapar, Sedih, terus Gemes? #shorts`
+
+Pinned: `Sumber: efek Kuleshov (Lev Kuleshov, sekitar 1918–1921; rekaman aslinya sudah hilang) · Barratt, Cabak Rédei, Innes-Ker & van de Weijer (2016), "Does the Kuleshov Effect Really Exist?", Perception 45(8), 847–874.`
+
+## Ep 8: candidates (not chosen yet)
+
+1. **Hitung operan**: the invisible gorilla (Simons & Chabris, 1999). The viewer counts passes and misses a cow walking through. Lesson: people only see what you point them to.
+2. **Kenapa selalu tiga**: Shu & Carlson (2014), three claims persuade best.
+3. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
 
 ## Original 9-episode plan (for reference)
 

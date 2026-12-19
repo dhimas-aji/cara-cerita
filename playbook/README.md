@@ -12,15 +12,18 @@ The sound effects and their notes are in [`sfx/`](sfx/README.md). The render eng
 | Ep 2 "Tebak Lagu Ini" | "Coba tebak… ini lagu apa?" Asks the viewer to guess | Reels 7k–10k views in a day, average watch 38 s, about 20% skip |
 | Ep 3 "Bersambung" | A statement about someone else (Sari watching TV at 2 a.m.); payoff visual not until 4.5 s | Reels average watch 12 s, TikTok 2 s, about 40% skip |
 | Ep 5 "Bintang 2" (ojol) | A statement: "Dia nganterin kamu 40 menit… dan kamu kasih bintang 2" | About 40% skip |
-| Ep 6 "Alasan Telat" | A quiz in the first 2 s: "Alasan mana yang bikin bosmu percaya? A… B…" | Not posted yet when this was written |
+| Ep 6 "Alasan Telat" | A quiz in the first 2 s: "Alasan mana yang bikin bosmu percaya? A… B…" | 41% skip. Retention graph: about 60% left at 3 s (Ep 1: 80%, Ep 2: 88%), then a similar middle, and 20% still watching at the end (Ep 1 and 2: about 5%, where their end card was) |
 
 Across platforms: TikTok did very badly, even with paid promotion; Reels did best; Shorts stalled at 1k–1.2k views per video.
 
-**The pattern:** the openings that make the viewer do something (guess, choose, watch closely) held people about twice as well as openings that state something, even a "you" statement. Treat the quiz opening as the default until the data says otherwise.
+**The pattern:** the openings that make the viewer do something (guess, watch closely) held people about twice as well as openings that state something. But Ep 6 shows a quiz isn't enough: its answer was obvious and its first frame was a slide of small text, so it still lost 40% in 3 seconds. What Ep 1 and 2 had in common is that the viewer experienced the effect on themselves in the first seconds (making up a story about triangles, failing to guess a tapped song) and was surprised by their own brain.
+
+**Reading a retention graph:** a steep drop in the first 3 seconds is the hook; steps later on line up with moments in the script. In Ep 6 the steps came right after the quiz was answered (curiosity closed, so people left) and when the study was introduced by researcher names and year (sounds like a lecture). A cliff at the very end means an end card.
 
 ## 2. The hook (first 2 seconds)
 
-- **Make the viewer do something.** A quiz, a guess, "which one would you pick?", "spot the difference". They answer in their head, and now they need the answer.
+- **Make the viewer experience it, and be wrong or surprised.** A guess they'll probably get wrong, an illusion, a test they fail. A quiz with an obvious answer (Ep 6) closes the curiosity in one second.
+- **One big thing on screen, very few words.** Ep 6's first frame was a slide with two cards of small text; reading it in 3 seconds is work.
 - **Make it about "you".** The viewer's own situation, not a character's. "Kamu telat ke kantor…" beats "Raka telat ke kantor…".
 - **The narrator speaks from frame 0.** No silent intro, no logo sting, no title card.
 - **Show the question on screen in the first frame.** Big text and a clear visual (two cards A and B, a rating screen, a chat). The viewer should get it with the sound off.
@@ -40,11 +43,12 @@ Hooks that didn't:
 
 1. **0–2 s: the hook** as above.
 2. **2–8 s: context, fast.** One or two lines. Start the story at 70 out of 100: no setup scene.
-3. **A new peak every 5–10 seconds.** A surprising number, a twist, "hampir semua orang pilih B", a delayed answer, a funny reaction.
-4. **Something changes on screen every 1.5–2 seconds.** A punch-in zoom on every new line, a sticker or stamp popping in, a cut. A scene that holds still for 6–10 seconds loses people.
-5. **The proof:** one real study or real example, said in one or two lines with the researcher's name and year. Pinned comment carries the full citation.
-6. **The lesson in one sentence** the viewer can use today.
-7. **The ending loops into the start.** The last line leads straight back into the first ("…Soalnya besok, pertanyaannya bakal sama…" → "Kamu telat ke kantor…"). Cut on the payoff. No end card, no music fade.
+3. **Open the next question before you answer the current one** ("tapi ada yang lebih aneh…"), so there's always a reason to stay.
+4. **A new peak every 5–10 seconds.** A surprising number, a twist, "hampir semua orang pilih B", a delayed answer, a funny reaction.
+5. **Something changes on screen every 1.5–2 seconds.** A punch-in zoom on every new line, a sticker or stamp popping in, a cut. A scene that holds still for 6–10 seconds loses people.
+6. **The proof, led by its surprising result** ("ternyata saksi yang nyebut detail sepele malah lebih dipercaya"), not by "in 1989, psychologists X and Y…". Names and year go on screen in small text. Pinned comment carries the full citation.
+7. **The lesson in one sentence** the viewer can use today.
+8. **The ending loops into the start.** The last line leads straight back into the first ("…Soalnya besok, pertanyaannya bakal sama…" → "Kamu telat ke kantor…"). Cut on the payoff. No end card, no music fade.
 
 Length: the owner wanted about 60 seconds max, 10–15 seconds over is acceptable. 1.5 minutes was too long. The three reference videos the owner shared ran 21, 54 and 78 s; the 21-second one had no CTA at all and looped straight back to its first line.
 
