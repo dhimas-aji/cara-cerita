@@ -4,12 +4,12 @@ const words = ["Film", "Buku", "Rapat kantor", "Chat grup", "Presentasi", "Obrol
 export function Marquee() {
   const row = [...words, ...words]
   return (
-    <div className="relative z-10 -my-3 -rotate-1 overflow-hidden border-y-2 border-ink bg-lime py-3" aria-hidden>
-      <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-lg text-ink uppercase sm:text-xl">
+    <div className="relative z-10 -mt-3 -rotate-1 overflow-hidden bg-ink py-3.5" aria-hidden>
+      <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-base text-lime uppercase sm:text-xl">
         {[...row, ...row].map((w, i) => (
           <span key={i} className="flex items-center gap-8">
             {w}
-            <svg viewBox="0 0 20 20" className="size-4 fill-ink">
+            <svg viewBox="0 0 20 20" className="size-4 fill-lime">
               <path d="M10 0c.8 5.6 3.6 8.4 10 10-6.4 1.6-9.2 4.4-10 10-.8-5.6-3.6-8.4-10-10C6.4 8.4 9.2 5.6 10 0z" />
             </svg>
           </span>

@@ -81,15 +81,6 @@ export const more: Video[] = [
   },
 ]
 
-export const intro: Video = {
-  slug: "intro",
-  title: "Kenalan sama Cara Cerita",
-  hook: "Satu portal, banyak dunia cerita.",
-  blurb: "Intro channel kami.",
-  duration: "0:24",
-  tint: "#D1FD04",
-}
-
 export const lines = [
   { text: ["Orang pasti bikin cerita.", "Pastikan itu", "ceritamu."], from: "Dua Segitiga dan Satu Drama" },
   { text: ["Buka", "celahnya.", "Lalu tutup."], from: "Bersambung" },

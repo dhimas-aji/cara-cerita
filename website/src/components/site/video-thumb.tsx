@@ -15,10 +15,13 @@ export function VideoThumb({
   video,
   className,
   priority = false,
+  asDiv = false,
 }: {
   video: Video
   className?: string
   priority?: boolean
+  /** Render as a plain block, for use inside a card that is already the link. */
+  asDiv?: boolean
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const href = reelHref(video)
@@ -45,17 +48,17 @@ export function VideoThumb({
     ref.current?.play().catch(() => {})
   }
   const stop = () => ref.current?.pause()
+  const Wrap = asDiv ? "div" : "a"
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
+    <Wrap
+      {...(asDiv
+        ? { "aria-hidden": true }
+        : { href, target: "_blank", rel: "noreferrer", "aria-label": `Tonton “${video.title}” di Instagram (tab baru)` })}
       onMouseEnter={play}
       onMouseLeave={stop}
       onFocus={play}
       onBlur={stop}
-      aria-label={`Tonton “${video.title}” di Instagram (tab baru)`}
       className={cn(
         "group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[4px] bg-night text-left",
         className
@@ -80,6 +83,6 @@ export function VideoThumb({
         <SocialIcon name="instagram" className="size-3.5" />
         {video.duration}
       </span>
-    </a>
+    </Wrap>
   )
 }

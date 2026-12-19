@@ -66,5 +66,10 @@ export const brandStickers: Record<string, string> = {
   bolt: `<path d="M59 8L23 56h22l-8 36 40-52H55l10-32z" fill="${LIME}" ${O}/>`,
 
   sparkle: `<path d="M50 6c4 26 18 40 44 44-26 4-40 18-44 44-4-26-18-40-44-44 26-4 40-18 44-44z" fill="${ORANGE}" ${O}/><path d="M50 30c2 10 8 16 18 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
-};
 
+  fire: `<path d="M50 6c4 16 22 24 24 46 2 22-12 40-24 40S24 80 26 60c1-12 8-18 10-28 6 6 7 12 6 18 6-8 10-22 8-44z" fill="${RED}" ${O}/><path d="M50 50c3 8 12 12 12 24 0 9-6 14-12 14s-12-5-12-13c0-6 4-9 5-14 3 3 4 6 4 9 3-5 4-12 3-20z" fill="${ORANGE}" ${O}/>`,
+
+  play: `<circle cx="50" cy="50" r="40" fill="${LIME}" ${O}/><path d="M41 32l28 18-28 18z" fill="${INK}" ${O}/>`,
+
+  heart: `<path d="M50 86C20 66 9 47 17 30c8-15 26-14 33 1 7-15 25-16 33-1 8 17-3 36-33 56z" fill="${RED}" ${O}/><path d="M28 32c4-5 10-5 13 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+};

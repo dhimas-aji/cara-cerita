@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import { Logo } from "@/components/site/logo"
 import { SocialIcon } from "@/components/site/social-icon"
+import { Sticker } from "@/components/site/sticker"
 import { socials, type SocialKey } from "@/data/site"
 
 /** A torn paper edge along the top of the lime panel. */
@@ -18,14 +19,17 @@ export function Follow() {
   return (
     <section id="follow" className="relative scroll-mt-16 bg-lime px-4 pt-24 pb-20 sm:px-6 sm:pt-28">
       <TornEdge />
+      <Sticker name="star" className="wobble absolute top-10 left-4 size-14 sm:left-[12%] sm:size-20" />
+      <Sticker name="heart" className="wobble absolute top-24 right-5 size-12 sm:right-[14%] sm:size-16" />
+      <Sticker name="sparkle" className="absolute bottom-40 left-[6%] hidden size-14 sm:block" />
       <div data-reveal className="mx-auto flex max-w-5xl flex-col items-center text-center">
-        <div className="slam w-[min(62vw,300px)]">
+        <div className="slam w-[min(58vw,280px)]">
           <Logo className="w-full drop-shadow-[0_10px_14px_rgba(23,24,26,.25)]" />
         </div>
-        <h2 className="mt-10 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] text-ink">
+        <h2 className="mt-10 max-w-3xl font-display text-[clamp(2rem,8vw,3.5rem)] leading-[1.02] text-ink">
           Mau belajar cara bercerita kayak gini lagi?
         </h2>
-        <p className="mt-4 text-lg font-bold text-ink/80">Follow Cara Cerita, ya. Satu video, satu menit, satu pelajaran.</p>
+        <p className="mt-4 text-[17px] font-bold text-ink/80">Follow Cara Cerita, ya.</p>
         <ul className="mt-10 grid w-full max-w-3xl gap-3 sm:grid-cols-3">
           {keys.map((k) => {
             const s = socials[k]
