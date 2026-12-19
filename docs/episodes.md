@@ -90,7 +90,26 @@ YouTube Shorts title: `Kenapa "Macet" Nggak Dipercaya, tapi "Truk Sapi Mogok" La
 
 Pinned: `Sumber: Bell, B. E., & Loftus, E. F. (1989). Trivial persuasion in the courtroom: The power of (a few) minor details. Journal of Personality and Social Psychology, 56(5), 669–679.`
 
-## Ep 7: "Wajah yang Sama"
+## Ep 7: "Hitung Operan"
+
+Built after Ep 6's retention graph: it lost about 40% in the first 3 seconds (Ep 1 and 2: 12–20%) but held the middle about as well and kept 20% to the end. Two later drops lined up with the quiz answer (about 18 s) and the study introduction (about 35 s). So Ep 7 makes the viewer experience the effect in the first seconds, opens a new question before closing the old one, and leads the research with its result.
+
+The first Ep 7 ("Wajah yang Sama", below) was made and shelved: Aji's note was that an illustrated face can't sell an emotion, so the hook doesn't land without a real actor. Rule kept: **a cartoon can't act; pick hooks the viewer performs (counting, guessing, spotting), not ones a character has to perform.**
+
+Inattentional blindness. Frame 0: a hallway, three players in white and three in black passing balls, "Hitung, berapa kali tim baju putih ngoper bola. Fokus, ya." From 6 to 11 s a person in a cow costume walks through the middle, stops, waves and leaves; nothing in the sound or the picture points at it. "Oke, stop! Berapa? Lima belas?" (STOP!, 15?, a check) "Mantap. Tapi... kamu lihat sapinya?" (SAPI?!). Rewind, then the replay with a spotlight and a red ring, the camera pushing in as the cow waves. "Kamu nggak sendirian": 32 heads, the 1999 study (people in a gorilla suit, about half of viewers missed it), ±50% NGGAK LIHAT. "Otak cuma lihat apa yang lagi dia cari" over a spotlight that follows only the ball. Everyday version: a group-chat photo, "Gimana?", and everyone talks about Raka's closed eyes instead of your new sneakers (LIHAT APA?); then "Lihat deh, sepatu baruku!" and everyone looks at the shoes. Lesson cards CERITA / PRESENTASI / KIRIM FOTO: "kasih tahu dulu orang harus lihat ke mana." Ends "Nah. Sekarang, coba hitung lagi." and loops into the counting. Fully illustrated. 68.2 s.
+
+Caption:
+```
+Hitung operan tim baju putih. Fokus. 🏀
+Terus... kamu lihat sapinya? 🐄
+
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #tesfokus #edukasi #caracerita
+```
+YouTube Shorts title: `Hitung Operannya… Kamu Lihat Sapinya? 🐄 #shorts`
+
+Pinned: `Sumber: Simons & Chabris (1999), "Gorillas in our midst: sustained inattentional blindness for dynamic events", Perception 28(9), 1059–1074. Sekitar setengah penonton nggak lihat gorila yang lewat.`
+
+### Shelved alternate: "Wajah yang Sama"
 
 Built after Ep 6's retention graph: it lost about 40% in the first 3 seconds (Ep 1 and 2: 12–20%) but held the middle about as well and kept 20% to the end. Two later drops lined up with the quiz answer (about 18 s) and the study introduction (about 35 s). So this one makes the viewer experience the effect in the first seconds, opens a new question before closing the old one, and leads the research with its result.
 
@@ -109,9 +128,8 @@ Pinned: `Sumber: efek Kuleshov (Lev Kuleshov, sekitar 1918–1921; rekaman aslin
 
 ## Ep 8: candidates (not chosen yet)
 
-1. **Hitung operan**: the invisible gorilla (Simons & Chabris, 1999). The viewer counts passes and misses a cow walking through. Lesson: people only see what you point them to.
-2. **Kenapa selalu tiga**: Shu & Carlson (2014), three claims persuade best.
-3. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
+1. **Kenapa selalu tiga**: Shu & Carlson (2014), three claims persuade best.
+2. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
 
 ## Original 9-episode plan (for reference)
 

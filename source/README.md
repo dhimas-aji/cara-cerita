@@ -49,7 +49,8 @@ Every episode folder works the same way:
 | `ep05o/` | Episode 5 option: Bintang 2 (ojol) |
 | `ep05m/` | Episode 5 option: Akhir yang Pahit (breakup) |
 | `ep06/` | Episode 6 (Alasan Telat): quiz hook, meme sound effects, loop format |
-| `ep07/` | Episode 7 (Wajah yang Sama): Kuleshov effect, experience-it hook, fully illustrated |
+| `ep07/` | Shelved alternate for Episode 7 (Wajah yang Sama): Kuleshov effect, fully illustrated; not posted |
+| `ep07b/` | Episode 7 (Hitung Operan): inattentional blindness, count-the-passes hook, loops into frame 0 |
 | `tts/` | Voice scripts, timing files and ElevenLabs line MP3s per episode. `el/` is the Indah take, `*/angga/` are voice samples |
 | `footage/` | Mixkit stock clips: `hd/` are the 720p/1080p sources, `prev/` are 360p previews of candidates; `extract_frames.sh` rebuilds the frame folders |
 | `fonts/` | The webfont files the pages use |
