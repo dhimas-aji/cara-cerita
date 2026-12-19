@@ -1,0 +1,26 @@
+[
+ {
+  "at": 0.05,
+  "file": "s00.wav",
+  "dur": 1.916,
+  "text": "[curious] Cepet. Truk mana yang lebih bener?"
+ },
+ {
+  "at": 2.266,
+  "file": "s01.wav",
+  "dur": 2.27,
+  "text": "Pilih satu. Satu... dua..."
+ },
+ {
+  "at": 5.487,
+  "file": "s02.wav",
+  "dur": 4.399,
+  "text": "[playful] Kebanyakan orang pilih A. Padahal... artinya sama persis."
+ },
+ {
+  "at": 10.236,
+  "file": "s03.wav",
+  "dur": 2.862,
+  "text": "Bedanya cuma satu: yang A, berima."
+ }
+]
