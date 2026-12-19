@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { cn } from "@/lib/utils";
+
 /*
  * The sticker sheet: 22 flat cartoon stickers, each in a 100 × 100 box with a black outline. `sticker()` cuts
  * one out: a white border round its outline and a soft shadow under it, as an SVG data URL, so the browser
@@ -42,16 +44,20 @@ export const stickerNames = Object.keys(art);
 
 /** One sticker, cut out with a white border and a shadow, as a data URL for an <img>. lift is how far it
  * stands off the page: 1 floats, 0.5 is stuck down. */
-export function sticker(name: string, lift = 1) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 124 124" width="248" height="248"><defs><filter id="cut" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="edge"/><feFlood flood-color="#ffffff"/><feComposite in2="edge" operator="in" result="border"/><feGaussianBlur in="edge" stdDeviation="${3.5 * lift}"/><feOffset dy="${4 * lift}" result="blur"/><feFlood flood-color="#000000" flood-opacity="${0.45 * lift}"/><feComposite in2="blur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#cut)">${art[name]}</g></svg>`;
+export function sticker(name: string, lift = 1, sheet: Record<string, string> = art) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 124 124" width="248" height="248"><defs><filter id="cut" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="edge"/><feFlood flood-color="#ffffff"/><feComposite in2="edge" operator="in" result="border"/><feGaussianBlur in="edge" stdDeviation="${3.5 * lift}"/><feOffset dy="${4 * lift}" result="blur"/><feFlood flood-color="#000000" flood-opacity="${0.45 * lift}"/><feComposite in2="blur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#cut)">${sheet[name]}</g></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 type Props = {
   /** What the water is made of: small white shapes, or the cartoon stickers. */
   look?: "shapes" | "stickers";
+  /** A custom sticker sheet: name → SVG markup drawn in a 100 × 100 box. Defaults to the built-in sheet. */
+  sheet?: Record<string, string>;
   /** Which stickers to use, by name from the sheet; all of them by default. */
   stickers?: string[];
+  /** The canvas's accessible label. */
+  label?: string;
   /** How many pieces there are, as a share of the screen they would cover packed side by side, 0 to 1. */
   fill?: number;
   /** A sticker's size as a share of the screen's shorter side (stickers only). */
@@ -130,10 +136,21 @@ void main() { o = texture(uAtlas, vUv); }`;
  * rests, shoves what it meets along, raises waves and throws plumes. It's a particle fluid (double density
  * relaxation): each piece is pushed out of crowded spots by its neighbours, so it flows and levels like water.
  */
-export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 0.3, size = 0.085, color = "#ffffff", className = "" }: Props) {
+export function StickerFlood({
+  look = "shapes",
+  sheet = art,
+  stickers,
+  fill = 0.3,
+  size = 0.085,
+  color = "#ffffff",
+  label = "A liquid of small pieces that pours in and flows like water",
+  className = "",
+}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const names = stickers.join(",");
+  const sheetRef = useRef(sheet);
+  sheetRef.current = sheet;
+  const names = (stickers ?? Object.keys(sheet)).join(",");
 
   useEffect(() => {
     const host = box.current!;
@@ -142,7 +159,8 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
     if (!gl) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const useStickers = look === "stickers";
-    const list = names.split(",").filter((n) => stickerNames.includes(n));
+    const sheet = sheetRef.current;
+    const list = names.split(",").filter((n) => n in sheet);
     if (useStickers && !list.length) return;
 
     const compile = (type: number, src: string) => {
@@ -190,7 +208,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       ? list.map((name) => {
           const img = new Image();
           img.decoding = "async";
-          img.src = sticker(name, 0.7);
+          img.src = sticker(name, 0.7, sheet);
           return img;
         })
       : [];
@@ -710,6 +728,8 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerdown", onDown);
     host.addEventListener("pointerleave", onLeave);
+    // When the page scrolls under a touch (touch-action allows panning), the browser cancels the pointer.
+    host.addEventListener("pointercancel", onLeave);
     host.addEventListener("pointerup", onUp);
 
     // The pour starts the first time the screen is well in view, as you arrive at it.
@@ -766,6 +786,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerdown", onDown);
       host.removeEventListener("pointerleave", onLeave);
+      host.removeEventListener("pointercancel", onLeave);
       host.removeEventListener("pointerup", onUp);
       gl.deleteTexture(atlas);
       gl.deleteBuffer(corners);
@@ -778,9 +799,8 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
   }, [look, names, fill, size, color]);
 
   return (
-    <div ref={box} className={`relative h-svh w-full touch-none overflow-hidden select-none ${className}`}>
-      <canvas ref={canvas} role="img" aria-label="A liquid of small pieces that pours in and flows like water" className="absolute inset-0 size-full" />
-
+    <div ref={box} className={cn("relative h-svh w-full touch-none overflow-hidden select-none", className)}>
+      <canvas ref={canvas} role="img" aria-label={label} className="absolute inset-0 size-full" />
     </div>
   );
 }
