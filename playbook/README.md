@@ -23,6 +23,8 @@ Across platforms: TikTok did very badly, even with paid promotion; Reels did bes
 ## 2. The hook (first 2 seconds)
 
 - **Make the viewer experience it, and be wrong or surprised.** A guess they'll probably get wrong, an illusion, a test they fail. A quiz with an obvious answer (Ep 6) closes the curiosity in one second.
+- **Most people would bet wrong.** A famous experiment (the invisible gorilla) or a lesson everyone already believes ("tell people where to look") is dead on arrival: Ep 7 "Hitung Operan" was rejected as "even a 2-year-old knows that". Before scripting, ask: would most viewers guess the result? If yes, drop it.
+- **Approve a 10-second hook clip before building the rest.** Voice the whole script, animate only the first 10 seconds with sound, and get a yes before spending a full render.
 - **The viewer performs, not a character.** An illustrated face can't sell an emotion, so hooks that need acting ("what is she feeling?") fall flat in this style. Pick tasks the viewer does: count, spot, guess, remember. (Ep 7's first version was shelved for this.)
 - **One big thing on screen, very few words.** Ep 6's first frame was a slide with two cards of small text; reading it in 3 seconds is work.
 - **Make it about "you".** The viewer's own situation, not a character's. "Kamu telat ke kantor…" beats "Raka telat ke kantor…".

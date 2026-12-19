@@ -90,7 +90,7 @@ YouTube Shorts title: `Kenapa "Macet" Nggak Dipercaya, tapi "Truk Sapi Mogok" La
 
 Pinned: `Sumber: Bell, B. E., & Loftus, E. F. (1989). Trivial persuasion in the courtroom: The power of (a few) minor details. Journal of Personality and Social Psychology, 56(5), 669–679.`
 
-## Ep 7: "Hitung Operan"
+## Ep 7 (rejected): "Hitung Operan"
 
 Built after Ep 6's retention graph: it lost about 40% in the first 3 seconds (Ep 1 and 2: 12–20%) but held the middle about as well and kept 20% to the end. Two later drops lined up with the quiz answer (about 18 s) and the study introduction (about 35 s). So Ep 7 makes the viewer experience the effect in the first seconds, opens a new question before closing the old one, and leads the research with its result.
 
@@ -126,9 +126,28 @@ YouTube Shorts title: `Wajahnya Sama Persis, Kok Kelihatan Lapar, Sedih, terus G
 
 Pinned: `Sumber: efek Kuleshov (Lev Kuleshov, sekitar 1918–1921; rekaman aslinya sudah hilang) · Barratt, Cabak Rédei, Innes-Ker & van de Weijer (2016), "Does the Kuleshov Effect Really Exist?", Perception 45(8), 847–874.`
 
-## Ep 8: candidates (not chosen yet)
+Aji's verdict after the full render: "everyone knows that." The gorilla video is too famous, a cartoon cow in the middle of a clean frame can't be missed, and "tell people where to look" is a truism. Not posted.
 
-1. **Kenapa selalu tiga**: Shu & Carlson (2014), three claims persuade best.
+## Ep 8: "Satu Kata"
+
+First episode made with the new topic filter (most people would bet wrong; the viewer can be tested in an illustration; the lesson changes how someone talks tomorrow) and with a 10-second hook clip approved before the full build.
+
+Frame 0: a campus photocopy queue, you at the back in lime, and three cards: A "Boleh saya duluan?", B "…Karena saya buru-buru.", C "…Karena saya mau fotokopi." "Kamu mau nyelak antrean fotokopi. Kalimat mana yang paling ampuh?" A 1.6 s pick beat (highlight hops A → B → C). "C kedengarannya bodoh, kan? Semua orang di situ juga mau fotokopi" and the queue turns round to glare, papers up. Langer (1978): bars 60 / 94 / 93, KARENA slam, "oh, ada alasannya". "Tapi ada twist-nya": 20 pages, bars 24 / 42 / 24, A = C. Small ask: any "karena" works; big ask: the reason has to be real. Bridge to stories: "Aku ke mall, terus makan, terus pulang" (friend falls asleep) vs "mau beli sepatu, TAPI dompet ketinggalan, MAKANYA aku harus nelpon mantan" (TERUS GIMANA?!). Trey Parker & Matt Stone's rule: replace "terus" between scenes with "tapi" or "makanya". Cards MINTA TOLONG / NGAJAK / CERITA + KARENA. Ends "Jadi… kalau mau nyelak antrean, kamu pilih yang mana?" and loops into the queue. One scripted line ("Yang kedua bikin penasaran…") was cut to keep it at 72 s.
+
+Caption:
+```
+Mau nyelak antrean? Satu kata ini bikin 93% orang ngebolehin. 🖨️
+Kamu pilih A, B, atau C?
+
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #tipsngobrol #edukasi #caracerita
+```
+YouTube Shorts title: `Satu Kata Ini Bikin Orang Ngebolehin Kamu Nyelak 🖨️ #shorts`
+
+Pinned: `Sumber: Langer, Blank & Chanowitz (1978), "The mindlessness of ostensibly thoughtful action", Journal of Personality and Social Psychology 36(6), 635–642 · aturan "but/therefore" dari Trey Parker & Matt Stone (kelas NYU, 2011).`
+
+## Next: candidates
+
+1. **Kedengarannya bener** (rhyme as reason): McGlone & Tofighbakhsh (2000), rhyming sayings rated more accurate. Draft script in `docs/scripts/kedengarannya-bener.md`; its O.J. Simpson example may need a local swap.
 2. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
 
 ## Original 9-episode plan (for reference)
