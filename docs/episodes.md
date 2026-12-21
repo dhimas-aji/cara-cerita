@@ -175,6 +175,23 @@ YouTube Shorts title: `Kamu Pelatih: Teriak A atau B? ⚽ #shorts`
 
 Pinned: `Sumber: Binsch, Oudejans, Bakker & Savelsbergh (2010), "Ironic effects in a simulated penalty shooting task: Is the negative wording in the instruction essential?", International Journal of Sport Psychology 41(2) · Wegner, Ansfield & Pilloff (1998), "The putt and the pendulum", Psychological Science 9(3).`
 
+## Ep 11: "Aku Bisa Baca Kamu"
+
+The Barnum (Forer) effect, and the first episode in engine v2, built because the owner said the 2D looked sloppy and named lights, camera and movement. Engine v2 has a layered world with a real camera (parallax per layer depth, depth of field from blurred far and near layers, handheld drift), a light pass (a multiply light map plus screen glows: lamp cone, candle flicker, orb bloom, window shafts, dust), spring motion and real 3D card flips. Source: `source/ep11` (`main.js` is the table world, `rest.js` the other worlds).
+
+Frame 0: a fortune teller's table, the crystal ball wakes up. "Kasih aku lima detik. Aku tebak kepribadianmu." Three cards are dealt and flip: overthinking, needing time alone, unused potential. "Berapa yang kena? Satu? Dua? Atau semuanya?" One spotlight per card. Cut to 1949: a classroom of 39 students, papers fly from the lecturer to every desk, a counter, three "personal" results (No. 03, 31, 17, RAHASIA). The 0 to 5 rating card; the marker wobbles on "Coba tebak, rata-ratanya berapa?" and lands on 4,3, students smile, HAMPIR SEMPURNA. The lights dim: "Tapi mereka nggak tahu satu hal." Pull back: the same line lights up lime on all 39 papers at once, then a RAMALAN BINTANG magazine slams in with the same line, "Kamu punya potensi besar yang belum kamu pakai." Cut to a wall of identical phones: "Dan kamu… barusan dapet kalimat yang sama kayak semua orang yang nonton video ini." Back at the table: card I's text literally blurs ("sengaja kabur"), and polaroids from the viewer's life pin around it (jam 2 pagi, habis nongkrong, chat cuma di-read) until it feels personal. FYP feed: zodiac, MBTI, tarot posts, "aku banget" reactions, then a comment sheet: "Zodiak kamu apa?" with zodiac chips (comment prompt). The lesson: a story card with blanks the listener fills ("Waktu itu aku ___, dan rasanya ___."). The follow ask comes at the end, as a payoff and not an interruption: "Oh, satu lagi. Soal potensi yang belum kamu pakai, itu beneran." Card III flips into a lime Cara Cerita card, the fortune teller's finger taps "+ Ikuti", and it turns to "✓ Diikuti". Loops: the cards fly home, the orb dims, "Mau aku tebak lagi?" 78 s.
+
+Caption:
+```
+Aku tebak kepribadianmu dalam 5 detik 🔮
+Berapa yang kena? Jujur.
+
+#fyp #fypシ #foryou #zodiak #mbti #psikologi #storytelling #komunikasi #caracerita
+```
+YouTube Shorts title: `Aku Tebak Kepribadianmu dalam 5 Detik 🔮 #shorts`
+
+Pinned: `Sumber: Forer, B. R. (1949), "The fallacy of personal validation: a classroom demonstration of gullibility", Journal of Abnormal and Social Psychology 44(1), 118–123. 39 mahasiswa, rata-rata 4,26 dari 5. Zodiak kamu apa? 👇`
+
 ## Next: candidates
 
 1. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
