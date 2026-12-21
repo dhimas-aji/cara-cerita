@@ -13,6 +13,7 @@ The sound effects and their notes are in [`sfx/`](sfx/README.md). The render eng
 | Ep 3 "Bersambung" | A statement about someone else (Sari watching TV at 2 a.m.); payoff visual not until 4.5 s | Reels average watch 12 s, TikTok 2 s, about 40% skip |
 | Ep 5 "Bintang 2" (ojol) | A statement: "Dia nganterin kamu 40 menit… dan kamu kasih bintang 2" | About 40% skip |
 | Ep 6 "Alasan Telat" | A quiz in the first 2 s: "Alasan mana yang bikin bosmu percaya? A… B…" | 41% skip. Retention graph: about 60% left at 3 s (Ep 1: 80%, Ep 2: 88%), then a similar middle, and 20% still watching at the end (Ep 1 and 2: about 5%, where their end card was) |
+| Ep 10 "Jangan ke Kiper" | A guess: "Kamu pelatih. Teriak yang mana? A: Jangan ke kiper! B: Lewatin kipernya!" | About 20% skip again, so the hook formula holds. Biggest drop at the mid-video follow ask (31 s). Owner: the animation works but needs better light, camera and movement |
 | Ep 8 "Satu Kata" | "Kamu mau nyelak antrean fotokopi. Kalimat mana yang paling ampuh?" Three cards, and the result is one most people wouldn't guess | About 20% skip, average watch about 35 s. Best since Ep 2. Viewers dropped when the study was explained and after the answer was given |
 
 Across platforms: TikTok did very badly, even with paid promotion; Reels did best; Shorts stalled at 1k–1.2k views per video.
@@ -54,7 +55,7 @@ The shape is a ladder of open questions: **hook → tease → rehook → tease �
 2. **Tease, don't answer.** Say what happened, not why: "Kebanyakan orang pilih A. Padahal artinya sama persis." Then hand the question back: "Kenapa? Ada satu hal kecil di A. Coba cari."
 3. **Rehook with a bigger stake.** A story that raises the question without answering it: "Hal kecil yang sama pernah bikin orang bebas dari sidang pembunuhan." The viewer now has two reasons to stay.
 4. **Tease again, give a clue.** Point at where the answer is ("liat ujung kalimatnya") and let them hunt. A second mini-test also works.
-5. **Follow CTA, at peak curiosity** (section 4), right before the answer.
+5. **Keep the tease going straight into the answer.** No interruptions before the payoff; the follow ask waits for the end (section 4).
 6. **The answer, late.** Around 55–65% of the way through, never in the first third. Show it on the things they've already seen (highlight the words on the truck, on the quote) so they feel they found it themselves.
 7. **Why it works, as an illustration, not a lecture.** A smooth road vs a dirt road for the brain; a crowd rating two versions; a before and after. No researcher names or years in the voice or on screen. The pinned comment carries the citation. If a study is the proof, phrase it as another guess: "Peneliti ganti satu hal kecil. Coba tebak apa yang terjadi?"
 8. **Twist or use.** One more turn (when it backfires, how to switch it off, where you've been fooled by it today) and the lesson in one sentence.
@@ -72,7 +73,7 @@ Length: the owner wanted about 60 seconds max, 10–15 seconds over is acceptabl
 - **No end card.** Our 4-second logo-and-follow end card was where people swiped, and it killed the loop.
 - **A small logo badge in a corner** for the whole video instead.
 - **A comment question in the middle of the video**, tied to the story: "Alasan telat paling absurd yang pernah kamu denger? Tulis di komen!" Comments help reach; a mid-video prompt is seen by far more people than an end-of-video one.
-- **One spoken follow ask, mid-video, at peak curiosity:** right before the answer, when the viewer most wants to stay. About 2 seconds: "Belum ketemu? Follow dulu, jawabannya habis ini." On screen, a "+ Ikuti" button pops in and a finger taps it (it turns into a check), with a click sound. Never at the end (that breaks the loop) and never more than once.
+- **The follow ask goes at the end, after the payoff, never in the middle.** A mid-video "Belum ketemu? Follow dulu, jawabannya habis ini." (Ep 10) caused the biggest drop in the video: it blocks the answer people are waiting for and feels petty. Put it after the lesson lands, as part of the closing thought, in the narrator's normal warm voice, and let the last line still loop into frame 0. No "follow dulu", no withholding the answer. On screen: the corner logo badge opens into a small follow chip and closes again, no full-screen card.
 - **Say why to follow, in a few words, when there's room:** "tiap hari satu trik kayak gini". A follow is a bet on the next video, so the viewer needs to know there's a series.
 - Repeat "follow" in the caption too.
 - Possible later: a comment keyword with a freebie ("Komen CERITA, aku kirim templatenya"). It needs a real file and someone answering DMs.
