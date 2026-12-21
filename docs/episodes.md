@@ -160,6 +160,21 @@ YouTube Shorts title: `Truk Mana yang Lebih Bener? Otakmu Ketipu Rima 🚚 #shor
 
 Pinned: `Sumber: McGlone & Tofighbakhsh (2000), "Birds of a feather flock conjointly (?): Rhyme as reason in aphorisms", Psychological Science 11(5), 424–428 · sidang O.J. Simpson, Los Angeles, 1995.`
 
+## Ep 10: "Jangan ke Kiper"
+
+Naming what to avoid (ironic effects). The first hook, "Sepuluh detik. Jangan bayangin kucing oren.", was rejected: the owner simply didn't imagine the cat. A suppression test over 10 seconds is easy to pass, and "Gagal, kan?" alienates anyone who passed. Lesson: never claim the viewer failed a test they can pass. It was replaced by a guess. Frame 0: a penalty, a bouncing keeper. "Kamu pelatih. Pemainmu mau ambil penalti. Kamu teriak yang mana?" Cards A "JANGAN KE KIPER!" and B "LEWATIN KIPERNYA!"; B gets picked ("lebih positif"). The test (Binsch et al. 2010, 32 players) shown as 32 little players, two lime target corners with "?", then "NGGAK ADA": 8 shots, A and B alike, all land round the keeper (DUA-DUANYA). Clue: big eyes lock onto the keeper with dashed gaze lines, "LEBIH LAMA", the ball follows the gaze, DITANGKEP. "Bukan di kata jangan. Terus di mana?" Follow ask at 31 s: a follow card, a finger taps "+ Ikuti", it turns to "✓ Mengikuti", "Jawabannya habis ini". Answer at 36 s (52%): a speech bubble "Jangan ke KIPER!" makes the head draw the keeper first (1), then the no-sign (2); "Lewatin KIPER-nya!" adds a second keeper; under pressure they grow. Daily life: "Jangan grogi ya!" (more nervous), "Jangan tumpah ya!" (spills). Comment prompt: mom's "jangan" list, TULIS DI KOMEN. The fix: "Sebut yang kamu mau": "Pegang pakai dua tangan", then back on the pitch, "POJOK KANAN ATAS!", keeper dives the wrong way, GOL. Loops: "Jadi… kamu mau teriak apa?" 69 s.
+
+Caption:
+```
+Kamu pelatih. Teriak A atau B? ⚽
+Jawabannya bukan yang kamu kira.
+
+#fyp #fypシ #foryou #storytelling #komunikasi #psikologi #sepakbola #edukasi #caracerita
+```
+YouTube Shorts title: `Kamu Pelatih: Teriak A atau B? ⚽ #shorts`
+
+Pinned: `Sumber: Binsch, Oudejans, Bakker & Savelsbergh (2010), "Ironic effects in a simulated penalty shooting task: Is the negative wording in the instruction essential?", International Journal of Sport Psychology 41(2) · Wegner, Ansfield & Pilloff (1998), "The putt and the pendulum", Psychological Science 9(3).`
+
 ## Next: candidates
 
 1. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
