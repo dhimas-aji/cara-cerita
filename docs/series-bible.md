@@ -16,7 +16,7 @@ Decisions Aji made while producing Episodes 1 to 5. Follow these unless Aji says
 
 **Promise:** cara ngomong biar didengerin (how to say it so people listen).
 
-**Every topic must pass all three:**
+**Every topic must pass all four:**
 1. Is it something you say or write to another person?
 2. Would most people pick the wrong answer?
 3. Can they use it today?
