@@ -381,6 +381,60 @@ place(sfx, swoosh(0.7, 300, 1800), 11.75, 0.14); hl(13.0, 0.35); lamp(13.3, 0.3,
 for a in (13.42, 13.58, 13.8, 13.95): place(sfx, tick(), a, 0.08, -.3)
 place(sfx, thud(42, 1.0), 13.98, 0.2)
 
+# ================= full episode, 3D sets =================
+C5, C6, C8, C9, C10, C11, C12, C13, C14, C15 = s5 - .12, s6 - .12, s8 - .1, s9 - .12, s10 - .12, s11 - .12, s12 - .12, s13 - .12, s14 - .12, s15 - .12
+for c in (C5, C6, C9, C10, C11, C12, C13, C14, C15): whip(c + .02, 0.15); place(sfx, thud(46, 0.6), c, 0.08)
+def warmroom(a, b, g=0.05):   # low cafe murmur
+    d = b - a; t = t_(d); y = bp(noise(d), 180, 700) * (0.7 + 0.3 * np.sin(2 * np.pi * .7 * t)); place(sfx, y / np.abs(y).max() * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .3), a, g)
+# the jury: the lamp keeps switching sides, paddles go up
+for k in range(6): lamp(16.31 + k * .3125, 0.13, .4 * (-1) ** k)
+for k in range(14): lamp(18.18 + k * .1818, 0.07, .4 * (-1) ** k)
+place(sfx, riser(2.4, 120, 520), 18.3, 0.06)
+for k in range(9): place(sfx, pop(420 + 40 * k, 900 + 40 * k, 0.07), 18.3 + ((k * .37) % .9), 0.10, -.5 + k * .12)
+place(sfx, wah(0.9), 21.2, 0.06); place(sfx, ping(1568, 0.6), 21.05, 0.06, -.3); place(sfx, ping(1760, 0.6), 21.18, 0.06, .3)
+# the crowd: everyone lights up red, then everyone looks at you
+warmroom(C5, 26.2, 0.06)
+for k in range(30): place(sfx, pop(300 + 14 * k, 620 + 14 * k, 0.06), 24.2 + .028 * k, 0.05, -.5 + (k % 7) * .16)
+place(sfx, swoosh(1.8, 200, 1500), 23.6, 0.09)
+place(sfx, creak(0.3), 26.18, 0.10); lamp(26.25, 0.34); meme('dun_dun', 26.3, 0.11); heartbeat(26.75, 0.25); heartbeat(27.35, 0.25)
+# cafe
+warmroom(C6, 36.2, 0.045); place(sfx, knock(900), 28.9, 0.05, -.2); place(sfx, knock(1100), 29.5, 0.04, .2)
+place(sfx, pop(600, 1100, 0.09), 30.9, 0.2, .2); place(sfx, pop(500, 950, 0.09), 32.95, 0.2, -.2)
+place(sfx, riser(0.9, 180, 700), 34.3, 0.07); place(sfx, boing(240), 35.18, 0.18, .2); place(sfx, crash(), 35.25, 0.07); place(sfx, thud(38, 1.2), 35.27, 0.42); place(sfx, pop(600, 1500, 0.1), 35.35, 0.24, .2); meme('vine_boom', 35.3, 0.10)
+for k in range(3): place(sfx, pop(900 + 120 * k, 1500, 0.06), 35.5 + .1 * k, 0.08)
+place(sfx, swoosh(1.0, 1600, 220), 36.2, 0.08); place(sfx, drone(2.6), 37.0, 0.05)
+for a in (37.2, 38.0, 38.8, 39.5): place(sfx, tick(), a, 0.07)
+place(sfx, riser(1.0, 90, 420), 39.2, 0.09)
+# B.
+place(sfx, slam(), s8, 0.34); place(sfx, boom(), s8, 0.26); lamp(s8, 0.3, .3); place(sfx, stab([60, 64, 67, 72]), s8, 0.12); applause(s8 + .1, 1.2, 0.05, 50)
+# the boomerang: a spinning whistle that travels right -> left -> right
+def birds(a, n, g=0.03):
+    for k in range(n):
+        dd = .09; tt = t_(dd); place(sfx, np.sin(2 * np.pi * (3200 * tt + 5200 * tt ** 2)) * np.sin(np.pi * tt / dd), a + k * .14 + (k > 2) * .5, g, .6 * (-1) ** k)
+birds(41.5, 5); birds(44.2, 4, 0.02)
+place(sfx, swoosh(0.35, 400, 3500), 43.2, 0.22, .4)
+for k in range(16):
+    u = k / 15; pan = .6 * np.cos(2 * np.pi * u); near = .5 + .5 * np.sin(np.pi * u) ** 2
+    place(sfx, swoosh(0.17, 500 + 300 * near, 1500 + 900 * near), 43.36 + u * 2.35, 0.13 * near, pan)
+place(sfx, clap(), 45.88, 0.4, .4); place(sfx, knock(240), 45.89, 0.2, .4); place(sfx, chime([76, 79, 84, 88], 0.05, 1.0), 45.95, 0.06); place(sfx, pop(600, 1300, 0.1), 46.02, 0.2, .3)
+# the waiting line
+for k in range(5): place(sfx, tick(), 46.9 + k * .39, 0.10)
+for k in range(10): place(sfx, knock(130), 46.75 + k * .196, 0.035, .3)
+place(sfx, pop(500, 950, 0.09), 46.9, 0.13, -.3)
+place(sfx, chime([79, 74], 0.18, 1.0), 48.78, 0.16); place(sfx, buzz(0.2), 48.78, 0.05); place(sfx, boing(230), 48.82, 0.12, .2); place(sfx, pop(600, 1400, 0.1), 48.86, 0.2, .2); place(sfx, thud(60, 0.4), 49.2, 0.18, .2)
+# A gets a medal
+place(sfx, shimmer(1.4, 1568), 51.6, 0.08); place(sfx, metal(420, 0.8), 51.62, 0.05); place(sfx, chime([72, 76, 79, 84], 0.06, 1.3), 51.66, 0.09); applause(51.7, 1.6, 0.06, 60)
+# say it, or ask again
+warmroom(C12, C13, 0.045); place(sfx, pop(500, 1000, 0.09), 55.1, 0.18, -.2); place(sfx, pop(560, 1050, 0.09), 56.75, 0.18, .2); place(sfx, pop(620, 1250, 0.09), 58.85, 0.2, -.2)
+for k in range(6): place(sfx, pop(600 + 90 * k, 1100 + 110 * k, 0.08), 60.75 + .2 * k, 0.14, -.3 + .12 * k); place(sfx, ping(1046.5 * 1.122 ** k, 0.5), 60.77 + .2 * k, 0.03)
+# share
+place(sfx, thud(70, 0.4), C13 + .1, 0.16); place(sfx, tap(1.0), 64.55, 0.28, .1); place(sfx, chime([84, 91], 0.05, 0.6), 64.58, 0.06); place(sfx, swoosh(0.95, 700, 3800, 0.6), 64.6, 0.17, .2); place(sfx, receive(), 65.55, 0.14, .3); place(sfx, pop(500, 1000, 0.09), 66.2, 0.16, -.2)
+# our sign
+for k in range(4): place(sfx, clunk(), s14 + .12 + k * .09, 0.09)
+place(sfx, chime([72, 76, 79, 84, 88], 0.07, 1.6), s14 + .5, 0.09); place(sfx, pop(500, 1100, 0.1), 69.95, 0.2); place(sfx, tap(1.0), 71.0, 0.3); place(sfx, chime([79, 84, 88, 91], 0.05, 1.3), 71.05, 0.11); applause(71.1, 1.2, 0.07, 70); place(sfx, shimmer(1.0, 1760), 71.05, 0.06)
+# and round again
+place(sfx, pop(500, 1000, 0.1), 73.5, 0.2); place(sfx, riser(0.9, 180, 620), DUR - .95, 0.05); hl(DUR - .37, 0.3)
+
 PROG = [(29, [60, 64, 65, 69]), (28, [59, 62, 64, 67]), (26, [57, 60, 62, 65]), (24, [55, 59, 60, 64])]
 MEL = [[77, 76, 72, None], [76, 74, 71, None], [74, 72, 69, None], [72, 71, 67, 64]]
 def chord_bar(st, b, beat, end, mel=False):
@@ -404,7 +458,7 @@ def chord_bar(st, b, beat, end, mel=False):
 
 
 
-SECT = [(0.0, 9.95, 1, False), (10.1, 11.7, 2, False), (11.7, DUR, 1, False)]
+SECT = [(0.0, 9.95, 1, False), (10.1, 11.7, 2, False), (11.7, 20.8, 1, False), (C5, 26.15, 2, False), (C6, 34.9, 1, True), (35.3, 36.3, 2, False), (s8 + .05, C9, 2, False), (C9, 45.9, 2, True), (45.9, 48.75, 1, False), (48.8, C11, 2, False), (C11, C12, 1, True), (C12, 60.6, 1, True), (60.6, C13, 2, True), (C13, C14, 2, False), (C14, C15, 2, True), (C15, DUR, 1, False)]
 b = 0
 for a, e, lvl, mel in SECT:
     st = a

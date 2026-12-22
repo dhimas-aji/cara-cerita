@@ -214,6 +214,25 @@ YouTube Shorts title: `Satu Kata yang Sering Dipakai Orang yang Nggak Balikin Du
 
 Pinned: `Sumber: Netzer, Lemaire & Herzenstein (2019), "When Words Sweat", Journal of Marketing Research 56(6). Ini soal pola di pinjaman online ya, bukan berarti semua yang bilang janji pasti kabur 😄 Siapa yang masih utang sama kamu? Tulis nominalnya aja 👇`
 
+## Ep 12: "Pertanyaan Bumerang"
+
+First episode in real 3D (three.js, rendered frame by frame). Vinyl-toy characters, spotlights with real shadows, a moving perspective camera, five sets: stage, crowd, cafe, hill, waiting line. Source: `source/ep12b` (`toys.js` is the character, bubble and prop kit, `main.js` the hook and frame loop, `scenes.js` everything after 16 s), voice in `source/tts/bumerang`.
+
+Hook: "Dua orang ini sama-sama mau pamer liburan. Mana yang lebih nyebelin?" A says it straight, B asks "Liburanmu gimana? Seru?" and cuts you off with "Aku kemarin ke Bali!". Tease: one is liked less and doesn't know it. A crowd turns to look at you. Clue: "Tidur doang" gets answered with a mountain. Answer at 0:40: B. The question flies around you like a boomerang and lands back in B's hand; "Dia nggak nanya. Dia nunggu giliran." A gets a JUJUR medal. Lesson: want to tell a story, just tell it; if you ask, ask one more question. Share prompt (send it to a friend like B), follow ask at the end, then the narrator boomerasks the viewer and loops into frame 0. 76 s.
+
+Caption:
+```
+Mana yang lebih nyebelin, A atau B? 👀
+Kirim ke temenmu yang kayak B. Bilang aja, eh bagus nih 😌
+
+#fyp #fypシ #foryou #foryoupage #temen #liburan #relatable #komunikasi #storytelling #caracerita
+```
+YouTube Shorts title: `Pertanyaan yang Bikin Orang Males Ngobrol Sama Kamu 🪃 #shorts`
+
+Pinned: `Sumber: Brooks & Yeomans (2025), "Boomerasking: Answering Your Own Questions", Journal of Experimental Psychology: General 154(3), 864–893. Jujur, kamu pernah jadi B nggak? 👇`
+
+Research note: known from the abstract and press coverage, not the full paper.
+
 ## Next: candidates
 
 1. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.

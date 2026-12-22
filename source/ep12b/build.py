@@ -18,6 +18,7 @@ html = f'''<!DOCTYPE html>
 <div id="stage"></div>
 {"<script>window.CLIP_END="+CLIP+"</script>" if CLIP else ""}
 <script src="three.iife.js"></script>
+<script src="thumb.js"></script>
 <script src="timing.js"></script>
 <script src="subs.js"></script>
 <script>
@@ -26,7 +27,7 @@ const LOGO_P={json.dumps([l.strip() for l in open('/home/user/brand/logo.svg').r
 {open('/home/user/brand/brand.js').read()}
 {open('engine.js').read()}
 {open('toys.js').read()}
-{open('main.js').read()}
+{open('main.js').read().replace('INCLUDE_SCENES',open('scenes.js').read())}
 </script></body></html>'''
 open('index.html','w').write(html)
 print(len(html))
