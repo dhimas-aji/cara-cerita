@@ -192,6 +192,25 @@ YouTube Shorts title: `Aku Tebak Kepribadianmu dalam 5 Detik 🔮 #shorts`
 
 Pinned: `Sumber: Forer, B. R. (1949), "The fallacy of personal validation: a classroom demonstration of gullibility", Journal of Abnormal and Social Psychology 44(1), 118–123. 39 mahasiswa, rata-rata 4,26 dari 5. Zodiak kamu apa? 👇`
 
+## Ep 12: "Aku Janji"
+
+The first episode made for the defined audience ("Aku udah ngomong bener, kok nggak nyampe?") and passed through the three topic checks: it is something you write to another person, most people suspect the wrong word, and you can use it today. Engine v2 with a separate light idea per world. Source: `source/ep12` (`main.js` is the hook and frame loop, `scenes.js` everything after 15.5 s), voice in `source/tts/janji`.
+
+Frame 0: a phone on a warung table at night, a friend's chat asking to borrow 500rb. "Ada satu kata yang sering dipakai orang yang nggak balikin. Yang mana?" The lamp dies and a flashlight checks "mogok", "bengkel", "minggu depan". Flight through 230 loan slips that flip to BAYAR or KABUR. A wet neon alley: "kata favorit", then "tolong", "keluarga", "demi Tuhan" strike on one by one. "Udah ketemu?" over five blanks, then blackout and a huge red neon "janji". Back to the chat, the word circled. A bridge at sunset: the one with a plan lays planks (gajian, transfer, lunas) and walks across; the one with only a promise holds a JANJI balloon, and it pops. "Sekarang dibalik": the phone flips in 3D and becomes yours, the promise falls apart letter by letter, and a plan with a tear-off calendar takes its place. Rain at night ("Aku janji berubah.") turns into morning with a scooter ("Mulai besok, aku yang jemput."). Comment prompt: write only the amount, names censored. Follow ask at the end: back in the alley, "janji" dies and our own sign lights up in lime. Loops: Bimo is typing again. 71 s.
+
+Wording rule: the study is correlational and about strangers on a lending site, so the script says "sering dipakai", never that a promise proves someone is lying. "Swap the promise for a plan" is our advice, not a tested finding.
+
+Caption:
+```
+Temenmu minjem duit, terus nulis kata ini di chat. Hati-hati 👀
+Siapa yang masih utang sama kamu? Tulis nominalnya aja 👇
+
+#fyp #fypシ #foryou #foryoupage #utang #pinjemduit #temen #komunikasi #storytelling #caracerita
+```
+YouTube Shorts title: `Satu Kata yang Sering Dipakai Orang yang Nggak Balikin Duit 👀 #shorts`
+
+Pinned: `Sumber: Netzer, Lemaire & Herzenstein (2019), "When Words Sweat", Journal of Marketing Research 56(6). Ini soal pola di pinjaman online ya, bukan berarti semua yang bilang janji pasti kabur 😄 Siapa yang masih utang sama kamu? Tulis nominalnya aja 👇`
+
 ## Next: candidates
 
 1. **Suara di dapur jam 2 pagi**: imagination is scarier; the *Jaws* shark that kept breaking.
