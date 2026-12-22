@@ -14,6 +14,7 @@ The sound effects and their notes are in [`sfx/`](sfx/README.md). The render eng
 | Ep 5 "Bintang 2" (ojol) | A statement: "Dia nganterin kamu 40 menit… dan kamu kasih bintang 2" | About 40% skip |
 | Ep 6 "Alasan Telat" | A quiz in the first 2 s: "Alasan mana yang bikin bosmu percaya? A… B…" | 41% skip. Retention graph: about 60% left at 3 s (Ep 1: 80%, Ep 2: 88%), then a similar middle, and 20% still watching at the end (Ep 1 and 2: about 5%, where their end card was) |
 | Ep 10 "Jangan ke Kiper" | A guess: "Kamu pelatih. Teriak yang mana? A: Jangan ke kiper! B: Lewatin kipernya!" | About 20% skip again, so the hook formula holds. Biggest drop at the mid-video follow ask (31 s). Owner: the animation works but needs better light, camera and movement |
+| Ep 11 "Aku Bisa Baca Kamu" | "Kasih aku lima detik. Aku tebak kepribadianmu." The narrator performs, the viewer only listens | 38% skip despite much better animation. Owner: the topic felt obvious, and the account had no clear audience |
 | Ep 8 "Satu Kata" | "Kamu mau nyelak antrean fotokopi. Kalimat mana yang paling ampuh?" Three cards, and the result is one most people wouldn't guess | About 20% skip, average watch about 35 s. Best since Ep 2. Viewers dropped when the study was explained and after the answer was given |
 
 Across platforms: TikTok did very badly, even with paid promotion; Reels did best; Shorts stalled at 1k–1.2k views per video.
