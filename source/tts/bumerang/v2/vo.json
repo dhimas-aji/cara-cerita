@@ -1,0 +1,98 @@
+[
+ {
+  "at": 0.05,
+  "file": "s00.wav",
+  "dur": 4.16,
+  "text": "[playful] Dua orang ini sama-sama mau pamer liburan. Mana yang lebih nyebelin?"
+ },
+ {
+  "at": 4.51,
+  "file": "s01.wav",
+  "dur": 2.205,
+  "text": "[curious] A. [excited] Eh, aku kemarin ke Bali!"
+ },
+ {
+  "at": 7.165,
+  "file": "s02.wav",
+  "dur": 4.259,
+  "text": "[curious] B. [excited] Liburanmu gimana? Seru? Wah... aku kemarin ke Bali!"
+ },
+ {
+  "at": 11.824,
+  "file": "s03.wav",
+  "dur": 4.024,
+  "text": "[playful] Keliatannya A, ya? Nggak nanya apa-apa, langsung pamer."
+ },
+ {
+  "at": 16.149,
+  "file": "s04.wav",
+  "dur": 6.622,
+  "text": "[intrigued] Tapi waktu ini dites berkali-kali, ada satu yang jelas lebih nggak disukai. Dan orangnya... nggak sadar."
+ },
+ {
+  "at": 23.12,
+  "file": "s05.wav",
+  "dur": 4.765,
+  "text": "[playful] Hati-hati. Hampir semua orang pernah kena, atau pernah jadi pelakunya."
+ },
+ {
+  "at": 28.285,
+  "file": "s06.wav",
+  "dur": 8.304,
+  "text": "[curious] Petunjuknya gini. Pernah nggak, kamu ditanya, weekend ngapain? Kamu baru jawab, tidur doang. Eh, dia langsung, oh... aku kemarin naik gunung!"
+ },
+ {
+  "at": 36.889,
+  "file": "s07.wav",
+  "dur": 2.965,
+  "text": "[warm] Rasanya gimana? Nah, itu jawabannya."
+ },
+ {
+  "at": 40.304,
+  "file": "s08.wav",
+  "dur": 0.764,
+  "text": "[excited] B."
+ },
+ {
+  "at": 41.418,
+  "file": "s09.wav",
+  "dur": 5.031,
+  "text": "[intrigued] Soalnya pertanyaannya kayak bumerang. Dilempar ke kamu, cuma biar balik lagi ke dia."
+ },
+ {
+  "at": 46.8,
+  "file": "s10.wav",
+  "dur": 2.761,
+  "text": "[playful] Dia nggak nanya. Dia nunggu giliran."
+ },
+ {
+  "at": 49.961,
+  "file": "s11.wav",
+  "dur": 3.39,
+  "text": "[warm] Yang A memang pamer, tapi seenggaknya jujur."
+ },
+ {
+  "at": 53.751,
+  "file": "s12.wav",
+  "dur": 8.743,
+  "text": "[curious] Jadi, kalau mau cerita, langsung cerita aja. Tapi kalau kamu nanya, tanya sekali lagi. Ke Bandung? Sama siapa? Nah. Itu baru ngobrol."
+ },
+ {
+  "at": 62.894,
+  "file": "s13.wav",
+  "dur": 4.612,
+  "text": "[playful] Punya temen kayak B? Kirim aja video ini. Bilang, eh, bagus nih."
+ },
+ {
+  "at": 67.856,
+  "file": "s14.wav",
+  "dur": 3.784,
+  "text": "[warm] Dan kalau kamu mau orang betah ngobrol sama kamu, follow Cara Cerita."
+ },
+ {
+  "at": 72.041,
+  "file": "s15.wav",
+  "dur": 4.049,
+  "text": "[playful] Eh, ngomong-ngomong, liburanmu gimana? Seru? Oh. Soalnya..."
+ }
+]

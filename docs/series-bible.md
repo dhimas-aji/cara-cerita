@@ -20,6 +20,7 @@ Decisions Aji made while producing Episodes 1 to 5. Follow these unless Aji says
 1. Is it something you say or write to another person?
 2. Would most people pick the wrong answer?
 3. Can they use it today?
+4. Who would get angry? Read the lesson from the side of the person who got hurt in the story. The advice must help them, not the person who hurt them. Also check for lines that touch religion, poverty or a group's way of dressing. (Added after "Aku Janji" was finished and then dropped.)
 
 Interesting facts about the brain with no "what do I say" fail the first check (Ep 3, 5, 9 and 11, all weak). Ep 6 passed the first and failed the second.
 

@@ -192,7 +192,10 @@ YouTube Shorts title: `Aku Tebak Kepribadianmu dalam 5 Detik 🔮 #shorts`
 
 Pinned: `Sumber: Forer, B. R. (1949), "The fallacy of personal validation: a classroom demonstration of gullibility", Journal of Abnormal and Social Psychology 44(1), 118–123. 39 mahasiswa, rata-rata 4,26 dari 5. Zodiak kamu apa? 👇`
 
-## Ep 12: "Aku Janji"
+## Shelved: "Aku Janji" (not posted)
+
+**Do not post.** Owner's call: the second half teaches people who want to borrow money to sound more convincing, which would anger the people the hook speaks to. The "bawa-bawa nama Tuhan" line was a second risk. The topic was dropped for "Pertanyaan bumerang". The engine and scenes are reusable.
+
 
 The first episode made for the defined audience ("Aku udah ngomong bener, kok nggak nyampe?") and passed through the three topic checks: it is something you write to another person, most people suspect the wrong word, and you can use it today. Engine v2 with a separate light idea per world. Source: `source/ep12` (`main.js` is the hook and frame loop, `scenes.js` everything after 15.5 s), voice in `source/tts/janji`.
 
