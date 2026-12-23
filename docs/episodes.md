@@ -216,6 +216,8 @@ Pinned: `Sumber: Netzer, Lemaire & Herzenstein (2019), "When Words Sweat", Journ
 
 ## Ep 12: "Pertanyaan Bumerang"
 
+Result: about 35% skip rate.
+
 First episode in real 3D (three.js, rendered frame by frame). Vinyl-toy characters, spotlights with real shadows, a moving perspective camera, five sets: stage, crowd, cafe, hill, waiting line. Source: `source/ep12b` (`toys.js` is the character, bubble and prop kit, `main.js` the hook and frame loop, `scenes.js` everything after 16 s), voice in `source/tts/bumerang`.
 
 Hook: "Dua orang ini sama-sama mau pamer liburan. Mana yang lebih nyebelin?" A says it straight, B asks "Liburanmu gimana? Seru?" and cuts you off with "Aku kemarin ke Bali!". Tease: one is liked less and doesn't know it. A crowd turns to look at you. Clue: "Tidur doang" gets answered with a mountain. Answer at 0:40: B. The question flies around you like a boomerang and lands back in B's hand; "Dia nggak nanya. Dia nunggu giliran." A gets a JUJUR medal. Lesson: want to tell a story, just tell it; if you ask, ask one more question. Share prompt (send it to a friend like B), follow ask at the end, then the narrator boomerasks the viewer and loops into frame 0. 76 s.
@@ -232,6 +234,27 @@ YouTube Shorts title: `Pertanyaan yang Bikin Orang Males Ngobrol Sama Kamu 🪃 
 Pinned: `Sumber: Brooks & Yeomans (2025), "Boomerasking: Answering Your Own Questions", Journal of Experimental Psychology: General 154(3), 864–893. Jujur, kamu pernah jadi B nggak? 👇`
 
 Research note: known from the abstract and press coverage, not the full paper.
+
+## Ep 13: "Mau Gaji Berapa?"
+
+Real 3D again (`source/ep14`, reuses the Ep 12 toy kit; build steps in `source/ep12b/README.md`). The folder is `ep14` because `ep13` was a dropped photo-collage test. Voice in `source/tts/gaji`. 68 s.
+
+Hook: "HRD nanya, mau gaji berapa?" with both answers readable in frame 0: A "7 juta", B "7-8 juta". HRD rips the 7 off board B. Tease: one of them often gets more, and a third answer loses you money. Clue: a jacket seller says 150-200 ribu, would you dare offer 100? Answer at 0:33: B. Trap: "6 sampai 7" is heard as 6. Use: the number you want goes at the bottom, and don't stretch the range (7 to 15). Save prompt, follow ask at the end, loop.
+
+**Pending:** voice line 5 (the jacket clue) is not recorded; its 7.7 s slot is silent until the ElevenLabs key has credits. Fit the recording to the slot, then rebuild subtitles, sound and the 20-28 s part of the picture.
+
+Caption:
+```
+HRD nanya gaji, kamu jawab A atau B? 💸
+Simpen dulu, siapa tahu besok interview 📌
+
+#fyp #fypシ #foryou #foryoupage #interview #gaji #lokerindonesia #freshgraduate #tipskerja #caracerita
+```
+YouTube Shorts title: `Jangan Jawab Gini Kalau Ditanya Mau Gaji Berapa 💸 #shorts`
+
+Pinned: `Sumber: Ames & Mason (2015), "Tandem Anchoring", Journal of Personality and Social Psychology 108(2), 254–274. Hasilnya bisa beda tergantung situasi ya. Kamu biasanya jawab A atau B? 👇`
+
+Research note: known from Columbia Business School summaries, not the full paper. Ranges that start at the target often did better, ranges that end at it did worse than a single number.
 
 ## Next: candidates
 
