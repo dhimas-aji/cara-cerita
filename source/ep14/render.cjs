@@ -40,7 +40,7 @@ async function frame(page, t) {
     const page0 = await openPage(browser);
     const dur = await page0.evaluate(() => window.DURATION);
     await page0.close();
-    const total = Math.round(dur * fps), F00 = Math.round((+process.env.START || 0) * fps);
+    const total = Math.round((+process.env.END || dur) * fps), F00 = Math.round((+process.env.START || 0) * fps);
     const per = Math.ceil((total - F00) / workers);
     const tmp = path.join(path.dirname(out), '.segs');
     fs.mkdirSync(tmp, { recursive: true });

@@ -1,7 +1,7 @@
 // ===================== after the hook =====================
 const [,,,,,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]=TL.L.map(l=>l[0]);
 const C5=s5-.12,C6b=s6+1.5,C7=s7-.1,C8=s8-.1,C9=s9-.12,C10=s10-.1,C11=s11-.12,C12=s12-.12,C13=s13-.12,C14=s14-.12,C15=s15-.12;
-const ASK=s5+3.45,BID=s5+6.25,PUSH=s8+1.75,OUCH=s8+2.75,FLIP=s9+1.55,CROSS=s9+4.75,FALL=s10+.95,OWN=s11+1.3,SAY=s11+3.35,FLY=s12+1.15,BONK=s12+3.0,SAVE=s13+.35,FOL=s14+2.35;
+const ASK=s5+3.1,BID=s5+5.85,PUSH=s8+1.75,OUCH=s8+2.75,FLIP=s9+1.55,CROSS=s9+4.75,FALL=s10+.95,OWN=s11+1.3,SAY=s11+3.35,FLY=s12+1.15,BONK=s12+3.0,SAVE=s13+.35,FOL=s14+2.35;
 const CUTS=[[C5,'255,190,110'],[C6b,'255,220,170'],[C7,'90,180,255'],[C9,'255,90,70'],[C11,'209,253,4'],[C13,'255,214,150'],[C14,'209,253,4'],[C15,'255,230,190']];
 function flash(t){let v=0,c='';for(const [a,q] of CUTS){const k=Math.exp(-(((t-a)/.085)**2));if(k>v){v=k;c=q}}const f=I('flash');f.style.opacity=(v*.9).toFixed(3);f.style.background=`radial-gradient(ellipse 85% 65% at 50% 48%,rgba(${c},1),rgba(${c},.55) 55%,rgba(${c},.1) 100%)`}
 CAPS.push(['k6','HRD juga','nggak enak',C6b+.15,C7,s6+2.8],['k7','Jawabannya','B.',C7+.05,C8,s7+1.0],['k8','Di bawah 7','nggak sopan',s8+1.7,C9,s8+4.2],['k9','Jangan bilang','6 sampai 7',s9+3.7,C10,CROSS],['k10','Kedengerannya','cuma 6',s10+.02,C11,FALL+.1],['k11','Angka maumu','paling bawah',s11+.35,C12,s11+1.7],['k12','Jangan','kejauhan',s12+.05,C13,s12+.75],['k13','Simpen dulu','buat interview',SAVE-.1,C14,s13+1.6]);
@@ -59,7 +59,7 @@ function shoot(S){R3.render(S,CAM);const b=I('bloom').getContext('2d');b.globalC
 function party(t,a,x,y,z=0,n=80){X.conf.forEach((m,k)=>{const u=t-a,r=mulberry(k*17+3),g=r()*6.28,v=1.1+r()*1.9;const on=k<n&&u>0&&u<2.6;m.visible=on;if(on){const d=1-Math.exp(-u*2.2);m.position.set(x+Math.cos(g)*v*d*.85,y+(.8+r()*1.2)*d-.62*u*u*.8,z+Math.sin(g)*v*d*.6);m.rotation.set(u*(4+r()*7),u*(3+r()*6),k)}})}
 // ---------------------------------------------------------------- market
 function stall(t){
-  SM.add(U.g);U.g.visible=true;const e=env(t);camK([[C5,.7,2.0,8.4,0,1.95,-.4,34],[ASK-.35,.15,1.85,7.5,0,1.95,-.4,34,3],[ASK+.3,.5,1.75,6.7,.12,1.95,-.5,34,.55],[BID-.4,.35,1.7,6.4,.08,1.95,-.5,34,2.2],[BID+.15,-.45,1.55,6.5,-.12,1.85,0,34,.5],[C6b,-.6,1.5,6.0,-.14,1.8,0,34,2.6]],t);
+  SM.add(U.g);U.g.visible=true;const e=env(t);camK([[C5,.7,2.0,8.4,0,1.95,-.4,34],[ASK-.35,.15,1.85,7.5,0,1.95,-.4,34,3],[ASK+.3,.5,1.75,6.7,.12,1.95,-.5,34,.55],[BID-.4,.35,1.7,6.4,.08,1.95,-.5,34,2.0],[BID+.15,-.45,1.55,6.5,-.12,1.85,0,34,.5],[C6b,-.6,1.5,6.0,-.14,1.8,0,34,2.6]],t);
   const hold=ramp(t,s5+1.1,.35),q=t>ASK&&t<BID-.15,sorry=ramp(t,s6-.05,.3),bid=ramp(t,BID-.1,.3);
   act(SEL,{p:[.42,.36+(q?Math.abs(Math.sin(t*6))*.02:0),-.72],ry:-.12,h:[.04*Math.sin(t*2)-.05*sorry,-.25+.08*Math.sin(t*1.2),.06*Math.sin(t*2.2)+.1*sorry],l:mix([-.4,.62,.24],[-.5,1.12,.34],hold),r:mix([.42,.62,.26],[.5,1.15+Math.sin(t*7)*.04,.3],q?1:0),sq:Math.sin(t*3)*.008,f:{open:q?.25+.35*Math.abs(Math.sin(t*9)):0,look:[-.6,-.2],lid:Math.max(blink(t,1),sorry*.3),brow:.3+(t>BID+.3?.7:0),ang:t>BID+.3?.3:.05,smile:t>BID+.35?-1:1}});
   X.hero.visible=hold>.02;X.hero.position.set(lerp_(.3,-.16,hold),lerp_(1.2,2.03,hold),-.22);X.hero.rotation.z=.05*Math.sin(t*2.4)-.05;X.hero.scale.setScalar(.8*Math.max(.01,hold));

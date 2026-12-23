@@ -237,11 +237,9 @@ Research note: known from the abstract and press coverage, not the full paper.
 
 ## Ep 13: "Mau Gaji Berapa?"
 
-Real 3D again (`source/ep14`, reuses the Ep 12 toy kit; build steps in `source/ep12b/README.md`). The folder is `ep14` because `ep13` was a dropped photo-collage test. Voice in `source/tts/gaji`. 68 s.
+Real 3D again (`source/ep14`, reuses the Ep 12 toy kit; build steps in `source/ep12b/README.md`). The folder is `ep14` because `ep13` was a dropped photo-collage test. Voice in `source/tts/gaji`. 67 s.
 
-Hook: "HRD nanya, mau gaji berapa?" with both answers readable in frame 0: A "7 juta", B "7-8 juta". HRD rips the 7 off board B. Tease: one of them often gets more, and a third answer loses you money. Clue: a jacket seller says 150-200 ribu, would you dare offer 100? Answer at 0:33: B. Trap: "6 sampai 7" is heard as 6. Use: the number you want goes at the bottom, and don't stretch the range (7 to 15). Save prompt, follow ask at the end, loop.
-
-**Pending:** voice line 5 (the jacket clue) is not recorded; its 7.7 s slot is silent until the ElevenLabs key has credits. Fit the recording to the slot, then rebuild subtitles, sound and the 20-28 s part of the picture.
+Hook: "HRD nanya, mau gaji berapa?" with both answers readable in frame 0: A "7 juta", B "7-8 juta". HRD rips the 7 off board B. Tease: one of them often gets more, and a third answer loses you money. Clue: a jacket seller says 150-200 ribu, would you dare offer 100? Answer at 0:32: B. Trap: "6 sampai 7" is heard as 6. Use: the number you want goes at the bottom, and don't stretch the range (7 to 15). Save prompt, follow ask at the end, loop.
 
 Caption:
 ```

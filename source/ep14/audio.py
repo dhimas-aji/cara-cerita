@@ -382,9 +382,9 @@ place(sfx, wah(.9), LOSE + .55, .06); hl(LOSE + .35, .3)
 for k in range(6): paper(LOSE + .15 + k * .17, .10)
 
 # ==== full episode ====
-s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15 = 19.983, 28.033, 32.495, 34.495, 40.377, 46.418, 48.816, 54.403, 58.7, 62.136, 65.927
+s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15 = 19.983, 27.033, 31.495, 33.495, 39.377, 45.418, 47.816, 53.403, 57.7, 61.136, 64.927
 C5, C6b, C7, C8, C9, C10, C11, C12, C13, C14, C15 = s5-.12, s6+1.5, s7-.1, s8-.1, s9-.12, s10-.1, s11-.12, s12-.12, s13-.12, s14-.12, s15-.12
-ASK, BID, PUSH, OUCH, FLIP, CROSS, FALL, OWN, SAY, FLY, BONK, SAVE, FOL = s5+3.45, s5+6.25, s8+1.75, s8+2.75, s9+1.55, s9+4.75, s10+.95, s11+1.3, s11+3.35, s12+1.15, s12+3.0, s13+.35, s14+2.35
+ASK, BID, PUSH, OUCH, FLIP, CROSS, FALL, OWN, SAY, FLY, BONK, SAVE, FOL = s5+3.1, s5+5.85, s8+1.75, s8+2.75, s9+1.55, s9+4.75, s10+.95, s11+1.3, s11+3.35, s12+1.15, s12+3.0, s13+.35, s14+2.35
 for c in (C5, C6b, C7, C9, C11, C13, C14, C15): whip(c + .02, .15); place(sfx, thud(46, .6), c, .08)
 def murmur(a, b, g=.05):
     d = b - a; t = t_(d); y = bp(noise(d), 180, 700) * (.7 + .3 * np.sin(2 * np.pi * .7 * t)); place(sfx, y / np.abs(y).max() * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .3), a, g)
