@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+    <feFlood flood-color="#FBF5E8"/><feComposite in2="d" operator="in" result="ol"/>
+    <feGaussianBlur in="d" stdDeviation="7" result="b"/><feOffset in="b" dx="7" dy="10" result="ob"/>
+    <feFlood flood-color="#120a04" flood-opacity=".38"/><feComposite in2="ob" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="vb0" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb0n" stdDeviation="0 0"/></filter>
+  <filter id="vb1" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb1n" stdDeviation="0 0"/></filter>
+  <filter id="vb2" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb2n" stdDeviation="0 0"/></filter>
+</defs></svg>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Dua Segitiga dan Satu Drama</title>
+<style>
+@font-face{font-family:Anton;src:url(../vox-motion/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Int;font-weight:500;src:url(../vox-motion/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Int;font-weight:700;src:url(../vox-motion/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Int;font-weight:800;src:url(../vox-motion/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(../vox-motion/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+:root{--lime:#D1FD04;--ink:#0B0C0A;--paper:#F4F3EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.04em .02em .06em;margin:-.04em -.02em -.06em;position:relative}
+.wi{display:inline-block}
+.bub{position:absolute;display:inline-block;color:#fff;font:400 96px/1.0 Anton;text-transform:uppercase;letter-spacing:.004em;padding:26px 40px 32px;white-space:nowrap;transform-origin:30% 60%}
+.bub .bg{position:absolute;inset:0;background:var(--ink)}
+.bub .tl{position:absolute;width:92px;height:84px;background:var(--ink);clip-path:polygon(0 0,100% 0,14% 100%);bottom:-80px}
+.bub .tx{position:relative}
+.bub.lime{color:var(--ink)} .bub.lime .bg,.bub.lime .tl{background:var(--lime)}
+.bub.white{color:var(--ink)} .bub.white .bg,.bub.white .tl{background:#fff}
+.hi{color:var(--lime)} .bub.lime .hi,.bub.white .hi{color:var(--ink);background:var(--lime);padding:0 .08em}
+.pill{position:absolute;background:#55534B;color:var(--lime);font:700 36px/1 Int;padding:18px 30px 17px;border-radius:44px;white-space:nowrap}
+.pill.ink{background:var(--ink)}
+.panel{position:absolute}
+.panel .pf{position:absolute;inset:-18px;background:#fff}
+.panel .pi{position:absolute;inset:0;overflow:hidden;background:#222}
+.panel img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.16;pointer-events:none;z-index:900}
+#wipe{position:absolute;left:-60px;width:1200px;height:2700px;z-index:920;display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+    <feFlood flood-color="#FBF5E8"/><feComposite in2="d" operator="in" result="ol"/>
+    <feGaussianBlur in="d" stdDeviation="7" result="b"/><feOffset in="b" dx="7" dy="10" result="ob"/>
+    <feFlood flood-color="#120a04" flood-opacity=".38"/><feComposite in2="ob" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="vb0" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb0n" stdDeviation="0 0"/></filter>
+  <filter id="vb1" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb1n" stdDeviation="0 0"/></filter>
+  <filter id="vb2" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="vb2n" stdDeviation="0 0"/></filter>
+</defs></svg>
+<div id="stage"></div>
+<script src="timing.js"></script>
+<script>
+// ================= utilities =================
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ID={};const I=id=>ID[id]||(ID[id]=document.getElementById(id));
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t, P=(t,a,d)=>clamp((t-a)/d);
+const E={lin:x=>x,inQuad:x=>x*x,outQuad:x=>1-(1-x)*(1-x),outCubic:x=>1-Math.pow(1-x,3),inCubic:x=>x*x*x,inOutCubic:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ outExpo:x=>x>=1?1:1-Math.pow(2,-10*x),inExpo:x=>x<=0?0:Math.pow(2,10*x-10),inOutSine:x=>-(Math.cos(Math.PI*x)-1)/2,
+ outBack:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},inBack:x=>{const c1=1.7,c3=c1+1;return c3*x*x*x-c1*x*x}};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const step=t=>Math.floor(t*12)/12; // puppets animate "on twos" (12 fps)
+function boil(seed,t,a=1){const k=Math.floor(t*8);return{x:(hash(seed*13.1+k)-.5)*2*a,y:(hash(seed*29.7+k*1.7)-.5)*2*a}}
+const tr=(el,s)=>{(typeof el==='string'?I(el):el).setAttribute('transform',s)};
+const at=(id,k,v)=>I(id).setAttribute(k,v);
+const words=s=>s.split(' ').map(w=>`<span class="w"><span class="wi">${w}</span></span>`).join(' ');
+let hlSeed=1;
+function hlSVG(color='#FFD93B'){const R=mulberry(hlSeed++*977);const top=[],bot=[];const n=9;for(let i=0;i<=n;i++){const x=i/n*100;top.push([x,(.4+R()*1.6).toFixed(2)]);bot.push([x,(8.4+R()*1.4).toFixed(2)])}
+  const d='M'+top.map(p=>p.join(',')).join(' L')+' L'+bot.reverse().map(p=>p.join(',')).join(' L')+'Z';
+  return `<span class="hl"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="${d}" fill="${color}" opacity=".93"/></svg></span>`}
+const mark=s=>`<span class="mk">${hlSVG()}${words(s)}</span>`;
+function reveal(root,t,start,stagger=.055,dur=.55){$$('.wi',root).forEach((w,i)=>{const p=E.outExpo(P(t,start+i*stagger,dur));w.style.transform=`translateY(${((1-p)*112).toFixed(2)}%)`})}
+function exitWords(root,t,start,stagger=.025,dur=.35){if(t<start)return;$$('.hl',root).forEach(h=>h.style.opacity=1-E.inExpo(P(t,start+.05,dur)));$$('.wi',root).forEach((w,i)=>{const p=E.inExpo(P(t,start+i*stagger,dur));if(p>0)w.style.transform=`translateY(${(-p*115).toFixed(2)}%)`})}
+function hlp(root,p){$$('.hl',root).forEach(h=>h.style.clipPath=`inset(-20% ${(100-p*100).toFixed(2)}% -20% 0)`)}
+function drawp(el,p){I(el).style.strokeDashoffset=(1-p).toFixed(4)}
+function typeText(el,full,p){const n=Math.round(full.length*p);el.innerHTML=full.slice(0,n).replace(/\n/g,'<br>')+'<span class="ty-h">'+full.slice(n).replace(/\n/g,'<br>')+'</span>'}
+function capBlock(id,lines,style='',cls='cap'){return `<div class="abs ${cls}" id="${id}" style="${style}">${lines.map(l=>`<div>${l}</div>`).join('')}</div>`}
+// noodle limb through an IK elbow
+function noodle(S,T,L,side){let dx=T[0]-S[0],dy=T[1]-S[1];let d=Math.hypot(dx,dy)||1;const ux=dx/d,uy=dy/d;const dc=Math.min(d,2*L*.999);const h=Math.sqrt(Math.max(0,L*L-(dc/2)**2));
+  const E_=[S[0]+dx/2-uy*h*side,S[1]+dy/2+ux*h*side];const C=[2*E_[0]-(S[0]+T[0])/2,2*E_[1]-(S[1]+T[1])/2];return `M${S[0].toFixed(1)},${S[1].toFixed(1)} Q${C[0].toFixed(1)},${C[1].toFixed(1)} ${T[0].toFixed(1)},${T[1].toFixed(1)}`}
+function hose(S,T,bend){const dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy)||1;const C=[(S[0]+T[0])/2-dy/d*bend,(S[1]+T[1])/2+dx/d*bend];return `M${S[0]},${S[1]} Q${C[0]},${C[1]} ${T[0]},${T[1]}`}
+const HAND=`<path d="M-24,10 C-28,-16 -15,-32 2,-32 C20,-32 28,-17 26,4 C24,24 11,32 -2,32 C-17,32 -22,23 -24,10 Z" fill="#C98B62"/><ellipse cx="-21" cy="-6" rx="9" ry="15" transform="rotate(-24 -21 -6)" fill="#C98B62"/><path d="M-4,-22 C6,-25 14,-20 16,-12" stroke="#A86E4A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const HEART='M0,8 C-14,-4 -12,-16 -4,-16 C0,-16 0,-12 0,-10 C0,-12 0,-16 4,-16 C12,-16 14,-4 0,8Z';
+
+// ================= textures =================
+function makePaper(w,h,base,seed){const R=mulberry(seed);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,w,h);
+  const blot=(div,alpha,col)=>{const lw=Math.ceil(w/div)+2,lh=Math.ceil(h/div)+2;const n=document.createElement('canvas');n.width=lw;n.height=lh;const nx=n.getContext('2d');const id=nx.createImageData(lw,lh);for(let i=0;i<lw*lh;i++){id.data[i*4]=col[0];id.data[i*4+1]=col[1];id.data[i*4+2]=col[2];id.data[i*4+3]=R()*255}nx.putImageData(id,0,0);x.globalAlpha=alpha;x.imageSmoothingQuality='high';x.drawImage(n,0,0,lw,lh,-div,-div,w+2*div,h+2*div)};
+  blot(180,.10,[120,95,60]);blot(60,.08,[120,95,60]);blot(90,.10,[255,252,240]);blot(14,.05,[120,95,60]);x.globalAlpha=1;
+  for(let i=0;i<w*h/900;i++){x.strokeStyle=`rgba(90,70,40,${R()*.05})`;x.lineWidth=.6+R()*.6;x.beginPath();const px=R()*w,py=R()*h,a=R()*6.28,l=4+R()*18;x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+  for(let i=0;i<w*h/500;i++){x.fillStyle=`rgba(60,45,25,${R()*.12})`;const s=R()*1.4+.3;x.fillRect(R()*w,R()*h,s,s)}
+  return c.toDataURL('image/jpeg',.93)}
+const GRAIN=[];function makeGrain(){for(let k=0;k<8;k++){const R=mulberry(1000+k);const c=document.createElement('canvas');c.width=960;c.height=540;const x=c.getContext('2d');const id=x.createImageData(960,540);for(let i=0;i<960*540;i++){const v=R()*255;id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}x.putImageData(id,0,0);GRAIN.push(c)}}
+
+
+const LOGO_PATHS=`<path d="M189.021 286.496C213.397 286.849 240.78 288.938 265.429 290.047L423.399 297.143L929.391 319.617C927.726 328.867 926.568 341.814 925.417 351.477L918.688 408.245L900.79 560.916C915.7 560.336 933.034 558.681 948.085 557.556L1045.64 550.395C1046.51 564.812 1048.59 581.356 1050.17 595.763L1057.93 666.941L1076.49 840.26C1080.17 872.02 1083.63 903.798 1086.89 935.602L946.468 935.626L916.202 935.602L840.852 985.786C818.135 1001.16 795.247 1016.27 772.182 1031.12C780.864 999.661 791.782 967.049 801.383 935.663C737.348 934.812 671.109 935.608 606.884 935.614L218.125 935.589C217.151 922.602 213.627 902.268 211.71 888.944L199.108 802.333L166.355 579.899C185.27 578.328 204.203 576.972 223.149 575.833C222.59 566.539 220.503 552.387 219.368 542.866L212.281 483.277L189.021 286.496Z" fill="black"/><path d="M538.161 621.195C552.512 620.834 567.75 621.262 582.295 621.146C595.699 621.36 609.138 620.411 622.451 622.242C676.34 629.657 679.53 685.695 674.124 728.826C671.791 747.385 662.594 762.784 647.452 773.536C657.206 813.11 668.601 852.413 678.575 892.011C658.51 892.287 637.985 892.085 617.877 892.14L614.969 876.777C607.608 847.57 602.028 814.953 594.88 785.237C594.261 820.445 594.703 856.724 594.662 892.029L535.681 892.127L535.677 711.485L535.717 654.749C535.712 649.936 534.904 624.189 536.498 621.489L538.161 621.195Z" fill="#FEFEFE"/><path d="M594.851 672.207C605.547 671.968 613.72 672.47 615.471 685.629C617.106 697.875 618.435 720.346 611.494 730.878C606.134 735.531 601.72 735.035 594.812 735.25C594.365 715.527 594.384 691.892 594.851 672.207Z" fill="black"/><path d="M567.178 336.228L613.586 336.531C630.43 336.586 646.442 335.76 662.919 338.871C697.355 345.507 710.036 374.672 710.391 406.957C710.716 436.109 710.207 465.918 682.911 483.557L711.408 598.262C691.367 598.545 670.708 598.279 650.624 598.272L648.297 587.277C642.48 558.536 634.496 524.779 627.436 496.195C626.952 530.158 627.785 564.351 627.161 598.274L567.148 598.258C566.52 565.354 567.098 530.672 567.1 497.596L567.178 336.228Z" fill="#FEFEFE"/><path d="M627.558 386.475C631.477 386.432 639.834 386.174 642.859 388.702C651.034 395.539 649.65 410.514 649.797 420.247C649.913 428.187 649.239 436.936 644.702 443.739C638.928 448.573 634.734 447.895 627.38 447.874C627.086 428.561 626.988 405.678 627.558 386.475Z" fill="black"/><path d="M912.593 621.196C938.058 620.626 964.345 621.38 990.049 621.018C1004.06 711.015 1021.89 801.985 1035.44 891.994C1015.1 892.331 994.103 892.098 973.719 892.104C972.684 882.05 971.478 872.008 970.094 861.991C969.243 854.582 968.294 847.191 967.259 839.807L935.732 839.697C933.301 854.649 930.809 876.919 929.284 892.086L867.809 892.11C871.097 867.44 876.338 840.064 880.398 815.278L912.593 621.196Z" fill="#FEFEFE"/><path d="M951.229 703.899C952.925 711.131 954.07 725.826 955.007 733.951C957.181 751.757 959.152 769.588 960.916 787.442L951.829 787.455L941.512 787.461C941.8 782.721 942.412 777.462 943.055 772.759C946.147 750.043 947.506 726.438 951.229 703.899Z" fill="black"/><path d="M439.917 335.42C447.189 335.071 457.785 335.448 465.24 335.473L516.474 335.59C520.477 364.146 526.206 394.863 531.026 423.485L560.542 598.254L499.77 598.266L496.19 569.227C495.261 562.6 494.497 555.95 493.901 549.285L462.53 549.276C461.279 563.942 458.212 583.271 456.372 598.262L395.828 598.238C400.129 568.437 405.984 537.009 411.029 507.252L439.917 335.42Z" fill="#FEFEFE"/><path d="M477.929 417.698C479.002 420.981 480.58 437.58 481.094 442.059L487.581 499.066L478.95 499.029L468.234 499.031C469.875 483.11 472.102 466.81 473.896 450.853C474.981 441.198 476.163 426.994 477.929 417.698Z" fill="black"/><path d="M310.229 618.073C329.216 615.63 355.245 621.71 368.975 635.671C392.918 660.016 388.834 698.867 388.729 730.186C368.625 730.1 348.522 730.149 328.418 730.339C328.236 719.881 330.236 684.802 325.187 678.012C323.483 675.673 320.9 674.123 318.033 673.725C302.273 671.558 306.1 704.8 306.092 714.444L306.09 758.781L306.078 796.627C306.079 805.781 306.04 813.87 306.802 822.987C308.125 838.803 326.248 837.884 327.628 823.281C329.116 807.532 328.437 790.718 328.426 774.799C343.042 774.688 357.66 774.676 372.276 774.756C377.768 774.67 383.261 774.701 388.752 774.854C388.871 823.734 394.059 888.081 328.387 893.898C234.17 902.244 245.214 818.627 245.113 754.225L245.019 713.348C244.961 687.478 244.38 660.481 262.005 639.106C274.378 624.092 291.55 619.665 310.229 618.073Z" fill="#FEFEFE"/><path d="M755.897 339.035C779.771 338.512 808.256 339.458 832.307 339.727C833.464 349.958 835.864 362.144 837.622 372.413L846.941 426.894L875.811 598.236C856.009 598.574 835.074 598.329 815.242 598.256C814.274 589.458 813.203 580.671 812.033 571.897C811.035 564.802 810.105 557.698 809.241 550.585L778.461 550.655C776.042 566.513 774.315 582.45 771.915 598.263L712.02 598.306C713.22 588.235 715.828 575.723 717.579 565.541L726.813 510.765L755.897 339.035Z" fill="#FEFEFE"/><path d="M793.944 421.26C794.777 423.806 796.191 438.096 796.662 441.965C799.087 461.66 801.34 481.375 803.422 501.109L792.78 501.157L784.184 501.058C787.153 476.62 789.847 444.693 793.944 421.26Z" fill="black"/><path d="M316.571 332.114C336.598 329.778 362.814 334.566 377.387 349.436C400.808 373.335 396.797 411.844 396.716 442.545C376.726 442.633 356.735 442.619 336.745 442.503C336.67 431.747 341.205 389.141 327.487 387.201C324.622 386.789 321.711 387.549 319.414 389.311C312.96 394.269 314.569 417.226 314.568 425.229L314.562 464.646L314.575 507.263C314.579 515.849 314.387 524.663 315.053 533.081C315.59 539.081 318.43 544.738 325.169 544.662C336.982 544.531 336.843 530.636 336.805 521.986C336.755 510.242 336.735 498.449 336.723 486.682C349.849 486.536 363.266 486.67 376.414 486.667L396.744 486.641C396.789 535.456 402.08 593.574 338.233 600.673C292.782 605.727 259.255 587.572 255.009 539.334C253.084 517.475 254.233 493.404 254.209 471.338L254.169 426.419C254.166 412.885 253.636 400.805 255.958 387.356C261.971 352.531 281.92 335.503 316.571 332.114Z" fill="#FEFEFE"/><path d="M409.428 621.165C445.481 620.295 484.675 621.263 521.086 621.122C520.73 639.265 520.993 658.221 520.985 676.425L463.5 676.523L463.479 722.415L512.436 722.428C512.516 741.121 512.498 759.815 512.381 778.509C496.262 778.766 479.641 778.576 463.484 778.576L463.508 833.365L475.729 833.408L521.547 833.383C521.778 852.775 521.554 872.608 521.545 892.036L402.854 892.103L402.791 687.79C402.79 677.797 401.858 626.786 403.336 621.991C405.328 620.724 406.738 621.177 409.428 621.165Z" fill="#FEFEFE"/><path d="M764.195 621.201C778.217 620.669 795.331 621.14 809.554 621.152L881.715 621.244L881.684 676.364C871.856 676.664 861.147 676.468 851.252 676.474L851.216 865.652L851.191 892.085L791.467 892.054L791.302 676.462L761.029 676.413C761.035 669.329 760.276 623.828 761.697 621.459L764.195 621.201Z" fill="#FEFEFE"/><path d="M689.649 621.195C708.661 620.834 728.537 621.079 747.61 621.06L747.592 826.164C747.592 833.689 748.418 887.615 747.077 891.65L745.877 892.054L687.69 892.072L687.77 687.899C687.776 680.233 687.059 624.63 688.333 621.544L689.649 621.195Z" fill="#FEFEFE"/>`;
+// ===================== Episode 1 (rebrand): Dua Segitiga dan Satu Drama =====================
+const W=1080,H=1920;
+const LIME='#D1FD04',INK='#0B0C0A',WHITE='#FFFFFF',GREY='#55534B';
+const L=window.TL.L.map(([a,b])=>({a,b}));
+const F0=L[0].b+0.15, F2=L[8].a-0.3, FS=1.45, FILM=9.0;
+const DUR=L[12].b+1.3;
+const THUMB=0.1;
+const stage=document.getElementById('stage');
+function scene(id,bg,html){const d=document.createElement('div');d.className='scene';d.id=id;d.style.background=bg;d.innerHTML=html;stage.appendChild(d);return d}
+const FOOT={proj1:133,proj2:126,aud:114,think:132,bed1:100,bed2:109,off1:186,off2:190};
+let PEND=[];
+
+// ---------------------------------------------------------------- brand pieces
+// cut-paper polygon (like the logo's black panel): every corner nudged a little
+function cut(seed,j=3.5){const R=mulberry(seed*7919+13);const v=()=>(R()*j).toFixed(2);
+  return `polygon(${v()}% ${v()}%, ${(100-R()*j).toFixed(2)}% ${v()}%, 100% ${(100-R()*j).toFixed(2)}%, ${v()}% 100%)`}
+const hi=s=>`<span class="hi">${s}</span>`;
+// speech bubble caption: lines are HTML strings (use words() for animated words)
+function bub(id,lines,{cls='',style='',tail=null,seed=1,j=3.5}={}){
+  return `<div class="bub ${cls}" id="${id}" style="${style};opacity:0"><div class="bg" style="clip-path:${cut(seed,j)}"></div>${tail!==null?`<div class="tl" style="left:${tail}%"></div>`:''}<div class="tx">${lines.map(l=>`<div>${l}</div>`).join('')}</div></div>`}
+// stop-motion pop: pieces arrive on 12 fps steps with a slight overshoot, then boil
+function bubIn(id,t,a,rot=0,out=null){const el=I(id);const ts=step(t);const p=P(ts,a,.25);const q=out===null?0:P(ts,out,.17);
+  if(p<=0||q>=1){el.style.opacity=0;return 0}el.style.opacity=1;const b=boil(id.length*7,t,.5);
+  const s=(p<1?lerp(.55,1.06,E.outCubic(p)):1)*(1-q*.6);el.style.transform=`rotate(${(rot+b.x*.9).toFixed(2)}deg) scale(${s.toFixed(3)})`;return p}
+function pill(id,txt,style='',cls=''){return `<div class="pill ${cls}" id="${id}" style="${style};opacity:0">${txt}</div>`}
+function pillIn(id,t,a,out=null){const el=I(id);const ts=step(t);const p=P(ts,a,.25);const q=out===null?0:P(ts,out,.17);
+  el.style.opacity=p>0&&q<1?1:0;el.style.transform=`translateX(${((1-E.outCubic(p))*-50).toFixed(1)}px) scale(${(1-q*.5).toFixed(3)})`}
+// footage panel (a cut-paper photo)
+function panel(id,x,y,w,h,rot,seed,frame='#fff'){return `<div class="panel" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)">
+  <div class="pf" style="background:${frame};clip-path:${cut(seed,1.6)}"></div><div class="pi" style="clip-path:${cut(seed+3,1.2)}"><img id="${id}i"></div></div>`}
+function foot(id,name,t0,t){const n=FOOT[name];const i=clamp(Math.floor((t-t0)*30)+1,1,n);const src=`foot/${name}/${String(i).padStart(4,'0')}.jpg`;
+  const im=I(id+'i');if(im.dataset.s!==src){im.dataset.s=src;im.src=src;PEND.push(im.decode().catch(()=>{}))}}
+function logoSVG(w){return `<svg width="${w}" height="${w*745/921}" viewBox="166 286 921 745">${LOGO_PATHS}</svg>`}
+
+// ---------------------------------------------------------------- shapes film (choreography from the original cut)
+const TRK={
+ T:[[0,700,950],[1.8,700,950],[2.4,560,930],[2.8,470,950],[3.5,330,1050],[3.9,345,1045],[4.6,400,990],[5.2,520,935],[5.6,600,925],[5.9,720,900],[6.3,790,1000],[6.8,720,850],[7.3,610,930],[7.7,470,960],[8.0,500,955],[8.15,545,950],[8.35,495,955],[8.5,548,950],[8.7,505,955],[9.0,500,955],[9.6,500,955]],
+ t:[[0,150,1340],[2.0,400,1060],[2.8,410,1055],[3.5,235,1150],[4.2,240,1150],[5.3,330,1090],[6.2,490,975],[6.6,515,930],[6.9,470,1000],[7.5,330,1170],[8.3,210,1300],[9.0,180,1330],[9.6,180,1330]],
+ c:[[0,95,1420],[2.0,330,1130],[2.8,355,1150],[3.5,450,1260],[4.2,520,1110],[4.8,555,935],[5.2,680,870],[5.8,800,820],[6.3,815,1000],[6.6,690,1005],[6.9,600,935],[7.1,520,955],[7.6,370,1200],[8.4,260,1360],[9.0,250,1385],[9.6,250,1385]],
+};
+function cr(p0,p1,p2,p3,s){const s2=s*s,s3=s2*s;return .5*((2*p1)+(-p0+p2)*s+(2*p0-5*p1+4*p2-p3)*s2+(-p0+3*p1-3*p2+p3)*s3)}
+function trackPos(k,u){const K=TRK[k];if(u<=K[0][0])return[K[0][1],K[0][2]];const n=K.length;if(u>=K[n-1][0])return[K[n-1][1],K[n-1][2]];
+  let i=0;while(K[i+1][0]<u)i++;const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(n-1,i+2)];const s=(u-b[0])/(c[0]-b[0]);
+  return[cr(a[1],b[1],c[1],d[1],s),cr(a[2],b[2],c[2],d[2],s)]}
+const HEAD0={T:180,t:-40,c:0};
+function heading(k,u,depth=0){const a=trackPos(k,u-.05),b=trackPos(k,u+.05);const dx=b[0]-a[0],dy=b[1]-a[1];
+  if(Math.hypot(dx,dy)>3)return Math.atan2(dy,dx)*180/Math.PI;if(depth>40||u<0)return HEAD0[k];return heading(k,u-.1,depth+1)}
+function doorAngle(u){const seg=[[1.9,.4,2.7,.4],[4.5,.3,5.75,.3],[6.45,.3,99,0]];let a=0;
+  for(const [o,od,c,cd] of seg){if(u>=o){const po=E.outCubic(P(u,o,od));const pc=cd?E.inOutCubic(P(u,c,cd)):0;a=Math.max(a,78*po*(1-pc))}}return a}
+const WALLS=[['wT','M560,760 L860,760',[710,760],[-20,-120],-26],['wR','M860,760 L860,1060',[860,910],[120,10],22],['wB','M560,1060 L860,1060',[710,1060],[30,110],18],
+ ['wL1','M560,760 L560,880',[560,820],[-70,-60],-30],['wL2','M560,980 L560,1060',[560,1020],[-60,70],34]];
+function shapesSVG(pre){
+  const eye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle class="pp" cx="${x+r*.35}" cy="${y}" r="${r*.5}" fill="${INK}"/>`;
+  return `<g id="${pre}H">${WALLS.map(w=>`<path id="${pre}${w[0]}" d="${w[1]}" stroke="${INK}" stroke-width="14" stroke-linecap="square" fill="none"/>`).join('')}
+    <path id="${pre}door" d="M560,880 L560,980" stroke="${INK}" stroke-width="9" stroke-linecap="square"/></g>
+   <g id="${pre}T"><path d="M70,0 L-48,-60 L-48,60 Z" fill="${INK}"/><g id="${pre}Te" opacity="0">${eye(4,-18,13)}${eye(4,18,13)}</g></g>
+   <g id="${pre}t"><path d="M42,0 L-28,-35 L-28,35 Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="miter"/><g id="${pre}te" opacity="0">${eye(0,-10,8)}${eye(0,10,8)}</g></g>
+   <g id="${pre}c"><circle r="32" fill="${LIME}" stroke="${INK}" stroke-width="6"/><g id="${pre}ce" opacity="0">${eye(-10,-6,9)}${eye(10,-6,9)}</g></g>`}
+function renderShapesFilm(pre,u,eyes=0){
+  for(const k of ['T','t','c']){const [x,y]=trackPos(k,u);let r=k==='c'?0:heading(k,u);
+    if(k==='t'&&u>3.4&&u<4.3)r+=Math.sin((u-3.4)*40)*16*(1-P(u,3.4,.9));
+    if(k==='T'&&u>8.0&&u<8.75)r+=Math.sin(u*60)*5;
+    tr(pre+k,`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})`);I(pre+k+'e').setAttribute('opacity',eyes);
+    if(k==='c'&&eyes>0){const hd=heading('c',u)*Math.PI/180;$$('.pp',I(pre+'ce')).forEach(p=>p.setAttribute('transform',`translate(${(Math.cos(hd)*3-3).toFixed(1)} ${(Math.sin(hd)*3).toFixed(1)})`))}}
+  const sm=E.outCubic(P(u,8.62,.7));const shake=u>8.0&&u<8.62?Math.sin(u*90)*3:0;
+  WALLS.forEach(w=>{const [cx,cy]=w[2],[vx,vy]=w[3];tr(pre+w[0],`translate(${(vx*sm+shake).toFixed(1)} ${(vy*sm).toFixed(1)}) rotate(${(w[4]*sm).toFixed(1)} ${cx} ${cy})`)});
+  tr(pre+'door',`translate(${(-90*sm).toFixed(1)} ${(30*sm).toFixed(1)}) rotate(${(doorAngle(u)+40*sm).toFixed(1)} 560 880)`);
+}
+// the film "screen": white cut-paper card with a black frame
+function screenSVG(pre,x,y,w,h,seed){const R=mulberry(seed);const j=()=>(R()*14).toFixed(1);
+  return `<path d="M${x-26+ +j()},${y-26+ +j()} L${x+w+26-j()},${y-26+ +j()} L${x+w+26},${y+h+26-j()} L${x-26+ +j()},${y+h+26} Z" fill="${INK}"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>
+    <clipPath id="${pre}clip"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>
+    <g clip-path="url(#${pre}clip)"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="70 500 940 940">${shapesSVG(pre)}</svg></g>`}
+function person(id,x,y){return `<g id="${id}" transform="translate(${x} ${y})"><g id="${id}i"><circle cy="-24" r="25" fill="none" stroke="${INK}" stroke-width="7"/><path d="M-38,40 C-38,8 -20,2 0,2 C20,2 38,8 38,40 Z" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g></g>`}
+
+// ---------------------------------------------------------------- build
+function build(){
+  makeGrain();
+  // ===== cover frame =====
+  scene('thumb',LIME,`<svg class="full" viewBox="0 0 1080 1920">${screenSVG('th',130,800,820,820,5)}
+    <path pathLength="1" d="M560,880 C660,900 680,1060 540,1080 C400,1100 330,1000 360,920 C390,840 500,830 600,880" transform="translate(0 0)" id="thRing" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#rough)" opacity="0"/></svg>
+    ${bub('thB',['SIAPA YANG',hi('JAHAT?')],{style:'left:110px;top:250px;font-size:200px;line-height:.95',seed:21,tail:62})}
+    <div class="abs" style="left:420px;top:1690px">${logoSVG(240)}</div>`);
+
+  // ===== 1: the shapes film =====
+  scene('shapes',LIME,`<svg class="full" viewBox="0 0 1080 1920"><g id="shCam">${screenSVG('a',70,520,940,940,11)}
+      <path id="tRing" pathLength="1" d="" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1 1" filter="url(#rough)"/></g></svg>
+    ${pill('pFilm','▶ FILM PENDEK, 1 MENIT','left:70px;top:1530px','ink')}
+    ${bub('bCoba',[words('COBA PERHATIIN INI.')],{style:'left:70px;top:200px;font-size:104px',seed:2,tail:20})}
+    ${bub('bSiapa',[words('SIAPA YANG'),hi(words('JAHAT?'))],{style:'left:70px;top:150px;font-size:140px;line-height:.95',seed:3,tail:55})}
+    ${['SEGITIGA','SEGITIGA','LINGKARAN','KOTAK'].map((s,i)=>pill('lb'+i,s,'left:0;top:0','ink')).join('')}
+    ${bub('bCuma',[words('PADAHAL…'),words('ITU CUMA')+' '+hi(words('SEGITIGA.'))],{style:'left:70px;top:1530px;font-size:104px',seed:4})}`);
+
+  // ===== 2: 1944, the projector =====
+  scene('proj',INK,`${panel('pProj',100,560,880,1100,-1.5,31)}
+    <div class="abs" id="y1944" style="left:60px;top:150px;font:400 360px/1 Anton;color:${LIME};opacity:0">1944</div>
+    ${pill('pg1','PSIKOLOG FRITZ HEIDER','left:60px;top:1460px')}
+    ${pill('pg2','&amp; MARIANNE SIMMEL','left:60px;top:1550px')}
+    ${pill('pg3','SMITH COLLEGE, AMERIKA SERIKAT','left:60px;top:1700px','ink" style="background:#fff;color:#0B0C0A')}`);
+
+  // ===== 3: the audience =====
+  scene('aud',LIME,`${panel('pAud',40,760,1000,562,1.2,41,INK)}
+    <svg class="abs" id="audFilm" style="left:${40+163}px;top:${760+45}px;width:661px;height:364px;transform-origin:${-163+500}px ${-45+281}px;transform:rotate(1.2deg)" viewBox="0 0 661 364">
+      <rect width="661" height="364" fill="#F2F2EE"/><svg width="661" height="364" viewBox="70 640 940 700" preserveAspectRatio="xMidYMid meet">${shapesSVG('m')}</svg>
+      <rect width="661" height="364" fill="#fff" opacity=".18"/></svg>
+    ${pill('pAudT','1944 · MAHASISWI SMITH COLLEGE','left:60px;top:1400px','ink')}
+    ${bub('bApa',[words('APA YANG TERJADI'),words('DI FILM ITU?')],{style:'left:70px;top:290px;font-size:108px',seed:5,tail:30})}`);
+
+  // ===== 4: the result, 33 of 34 =====
+  const icons=Array.from({length:34},(_,i)=>{const row=Math.floor(i/6),col=i%6,n=row<5?6:4;return person('ic'+i,540+(col-(n-1)/2)*140,860+row*118)}).join('');
+  scene('result',LIME,`<svg class="full" viewBox="0 0 1080 1920">${icons}</svg>
+    <div class="abs" id="n33" style="left:60px;top:140px;font:400 300px/1 Anton;color:${INK};letter-spacing:-.01em"><span id="n33v">0</span><span style="font-size:150px"> DARI 34</span></div>
+    ${bub('bCerita',[words('MENJAWAB DENGAN'),hi(words('CERITA.'))],{style:'left:70px;top:1560px;font-size:100px',seed:6})}
+    ${bub('nt1',['PENGGANGGU!'],{style:'left:80px;top:900px;font-size:80px',seed:7,tail:30})}
+    ${bub('nt2',['PASANGAN','YANG KABUR'],{style:'left:520px;top:1050px;font-size:80px',seed:8,tail:20})}
+    ${bub('nt3',[hi('DIA CEMBURU!')],{style:'left:200px;top:1280px;font-size:84px',seed:9,tail:60})}
+    ${bub('nt4',['“ITU BENTUK-BENTUK','YANG BERGERAK.”'],{cls:'white',style:'left:70px;top:1560px;font-size:84px',seed:10,tail:72})}
+    ${bub('bSatu',[words('CUMA SATU'),words('YANG BILANG:')],{style:'left:70px;top:150px;font-size:120px',seed:11})}`);
+
+  // ===== 5: the replay (with eyes) =====
+  scene('replay',INK,`<svg class="full" viewBox="0 0 1080 1920">${screenSVG('r',70,640,940,940,12).replace(`fill="${INK}"/>`,`fill="${LIME}"/>`)}</svg>
+    ${bub('bOtak',[words('KITA NGGAK TAHAN'),words('LIHAT KEJADIAN'),hi(words('TANPA ALASAN.'))],{cls:'lime',style:'left:70px;top:150px;font-size:104px',seed:13})}`);
+
+  // ===== 6: filling in the why =====
+  scene('think',LIME,`${panel('pThink',100,420,880,1100,1.5,51,INK)}
+    ${bub('sq1',['SIAPA?'],{style:'left:70px;top:520px;font-size:110px',seed:14,tail:70})}
+    ${bub('sq2',['MAU APA?'],{style:'left:560px;top:820px;font-size:110px',seed:15,tail:12})}
+    ${bub('sq3',[hi('KENAPA?')],{style:'left:200px;top:1180px;font-size:120px',seed:16,tail:50})}
+    ${bub('bIsi',[words('JADI KITA'),words('ISI SENDIRI.')],{cls:'white',style:'left:70px;top:1590px;font-size:100px',seed:17})}`);
+
+  // ===== 7: "ok." =====
+  scene('bed',INK,`${panel('pBed',100,330,880,1100,-1.2,61)}
+    <div class="abs" id="okB" style="left:430px;top:1180px;opacity:0;transform-origin:0 100%">
+      <div style="background:#fff;border-radius:44px 44px 44px 8px;padding:26px 50px 30px;font:800 110px/1 Int;color:${INK};box-shadow:0 10px 0 rgba(0,0,0,.35)">ok<span style="position:relative">.<svg style="position:absolute;left:-36px;top:28px;overflow:visible" width="90" height="90"><path id="okRing" pathLength="1" d="M45,10 C80,12 86,62 50,76 C14,88 2,48 18,26 C30,10 58,8 70,20" stroke="${LIME}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg></span></div>
+      <div style="font:700 30px/1 Int;color:#fff;margin:16px 0 0 10px;opacity:.8">Sari · 23.48</div></div>
+    ${bub('th1',['DIA MARAH?'],{cls:'lime',style:'left:80px;top:420px;font-size:92px',seed:18,tail:60})}
+    ${bub('th2',['AKU SALAH','NGOMONG?'],{cls:'lime',style:'left:520px;top:700px;font-size:92px',seed:19,tail:20})}
+    ${bub('th3',['KENAPA PAKAI','TITIK?!'],{cls:'lime',style:'left:120px;top:1020px;font-size:100px',seed:20,tail:50})}
+    ${pill('pBedT','02.13 · BELUM TIDUR','left:100px;top:1520px')}`);
+
+  // ===== 8: the office =====
+  const chartPts=[[0,170],[1,150],[2,160],[3,120],[4,130],[5,95],[6,105],[7,250]];
+  const cx=i=>120+i*100,cy=v=>1330+v*1.0;
+  const lineD='M'+chartPts.slice(0,7).map(([i,v])=>`${cx(i)},${cy(v)}`).join(' L');
+  scene('office',LIME,`${panel('pOff',100,200,880,1100,-1.2,71,INK)}
+    <svg class="full" viewBox="0 0 1080 1920">
+      <path d="M72,1238 L1010,1222 L1000,1738 L84,1752 Z" fill="#fff"/><path d="M72,1238 L1010,1222 L1000,1738 L84,1752 Z" fill="none" stroke="${INK}" stroke-width="10"/>
+      <text x="120" y="1310" font-family="Anton" font-size="54" fill="${INK}">PENJUALAN 2024</text>
+      <path d="M120,1660 L960,1660" stroke="${INK}" stroke-width="4"/>
+      ${['MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'].map((m,i)=>`<text x="${cx(i)}" y="1702" text-anchor="middle" font-family="Int" font-weight="700" font-size="24" fill="${GREY}">${m}</text>`).join('')}
+      <path id="cLine" d="${lineD}" pathLength="1" stroke="${INK}" stroke-width="10" fill="none" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="cDrop" d="M${cx(6)},${cy(105)} L${cx(7)},${cy(250)}" pathLength="1" stroke="#E0442B" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="cUp" d="M${cx(6)},${cy(105)} L${cx(7)},${cy(80)}" pathLength="1" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <circle id="cDot" cx="${cx(7)}" cy="${cy(250)}" r="14" fill="#E0442B" opacity="0"/><circle id="cDot2" cx="${cx(7)}" cy="${cy(80)}" r="16" fill="${LIME}" stroke="${INK}" stroke-width="6" opacity="0"/>
+    </svg>
+    <div class="abs" id="sticky" style="left:560px;top:1300px;width:400px;padding:22px 26px;background:${LIME};border:6px solid ${INK};font:400 44px/1.05 Anton;color:${INK};opacity:0;clip-path:${cut(77,2)}">TURUN KARENA PINDAH GUDANG. NOV NAIK LAGI ↑</div>
+    ${bub('ob1',['TIMNYA','NGGAK BECUS.'],{style:'left:80px;top:300px;font-size:90px',seed:22,tail:70})}
+    ${bub('ob2',[hi('PASTI ADA'),hi('YANG MALAS.')],{style:'left:430px;top:620px;font-size:90px',seed:23,tail:30})}
+    ${bub('ob3',['OH,',hi('MASUK AKAL.')],{cls:'white',style:'left:120px;top:360px;font-size:100px',seed:24,tail:65})}`);
+
+  // ===== 9: end =====
+  scene('end',LIME,`
+    ${bub('bEnd',[words('ORANG PASTI'),words('BIKIN CERITA.'),words('PASTIKAN ITU'),hi(words('CERITAMU.'))],{style:'left:70px;top:560px;font-size:130px;line-height:.98',seed:25})}
+    <div class="abs" id="logo" style="left:150px;top:420px;opacity:0;transform-origin:50% 60%">${logoSVG(780)}</div>
+    <div class="abs" id="tagl" style="left:0;width:1080px;top:1090px;text-align:center;font:800 54px/1 Int;color:${INK};opacity:0">Biar maksudmu sampai.</div>
+    <div class="abs" id="ctaQ" style="left:0;width:1080px;top:1260px;text-align:center;font:700 40px/1 Int;color:${INK};opacity:0">Mau belajar bercerita kayak gini lagi?</div>
+    <div class="abs" id="ctaBtn" style="left:300px;top:1340px;width:480px;height:130px;opacity:0">
+      <div id="ctaPill" style="position:absolute;inset:0;background:${INK};clip-path:${cut(88,3)};display:flex;align-items:center;justify-content:center;font:400 70px/1 Anton;color:${LIME};letter-spacing:.02em"><span id="ctaTxt">+ FOLLOW</span></div></div>`);
+
+  const g=document.createElement('canvas');g.id='grain';g.width=960;g.height=540;stage.appendChild(g);
+  const w=document.createElement('div');w.id='wipe';stage.appendChild(w);
+}
+
+// ---------------------------------------------------------------- renderers
+function renderThumb(){renderShapesFilm('th',5.75);I('thB').style.opacity=1;I('thB').style.transform='rotate(-2deg)';
+  const [x,y]=trackPos('T',5.75);I('thRing').setAttribute('opacity',1);
+  const sx=130+(x-70)*820/940,sy=800+(y-500)*820/940;I('thRing').setAttribute('transform',`translate(${sx-540} ${sy-980})`)}
+function filmU(t){return clamp((t-F0)*FS,0,FILM+.6)}
+function screenPt(x,y,X,Y,S){return [X+(x-70)*S,Y+(y-500)*S]}
+function renderShapes(t){
+  const u=filmU(t);renderShapesFilm('a',u);
+  const S=lerp(1,1.04,P(t,0,13));tr('shCam',`translate(${540-540*S} ${990-990*S}) scale(${S})`);
+  bubIn('bCoba',t,L[0].a,-2,L[1].a-.35);
+  bubIn('bSiapa',t,L[1].a,-1.5,L[2].a+1.7);reveal(I('bSiapa'),t,L[1].a,.06,.4);reveal(I('bCoba'),t,L[0].a,.05,.4);
+  pillIn('pFilm',t,F0-.1,L[2].a+1.6);
+  // marker ring around the big triangle, then plain labels
+  const [tx,ty]=trackPos('T',u);I('tRing').setAttribute('d',`M${tx+20},${ty-80} C${tx+120},${ty-60} ${tx+140},${ty+90} ${tx},${ty+110} C${tx-140},${ty+120} ${tx-190},${ty+10} ${tx-150},${ty-60} C${tx-110},${ty-120} ${tx-20},${ty-120} ${tx+60},${ty-80}`);
+  drawp('tRing',E.outCubic(P(t,L[2].a+.3,.5)));I('tRing').style.opacity=1-P(t,L[2].a+1.85,.2);
+  const pos=[trackPos('T',u),trackPos('t',u),trackPos('c',u),[710,700]];const off=[[-110,-150],[-110,-120],[-90,70],[-70,-100]];
+  pos.forEach(([x,y],i)=>{const el=I('lb'+i);const p=P(step(t),L[2].a+2.0+i*.18,.2);el.style.opacity=p>0?1:0;el.style.left=(70+(x-70)+off[i][0])+'px';el.style.top=(520+(y-500)+off[i][1])+'px';
+    el.style.transform=`scale(${p<1?lerp(.5,1.05,p):1}) rotate(${(i-1.5)*2}deg)`});
+  bubIn('bCuma',t,L[2].a+1.85,1.5);reveal(I('bCuma'),t,L[2].a+1.85,.06,.4);
+}
+function renderProj(t){
+  const s=L[3].a,cut1=s+3.6;
+  if(t<cut1)foot('pProj','proj1',s-.25,t);else foot('pProj','proj2',cut1,t);
+  const fl=.93+.07*Math.sin(t*41)*Math.sin(t*13.7);I('pProjI'.slice(0,5)+'i').style.filter=`brightness(${fl.toFixed(3)})`;
+  const y=P(step(t),s+.05,.25);const el=I('y1944');el.style.opacity=y>0?1:0;el.style.transform=`scale(${y<1?lerp(1.35,1,E.outCubic(y)):1}) rotate(${(-3+boil(3,t,.5).x).toFixed(2)}deg)`;
+  pillIn('pg1',t,s+1.95);pillIn('pg2',t,s+2.6);pillIn('pg3',t,s+5.9);
+  const z=lerp(1,1.05,P(t,s-.3,8));I('pProj').style.transform=`rotate(-1.5deg) scale(${z.toFixed(4)})`;
+}
+function renderAud(t){
+  const s=L[4].a;foot('pAud','aud',s-.4,t);
+  renderShapesFilm('m',((t-s+2)*FS)%9.4);
+  pillIn('pAudT',t,s-.1);bubIn('bApa',t,s+.85,-1.5);reveal(I('bApa'),t,s+.85,.05,.4);
+}
+function renderResult(t){
+  const s5=L[5].a,s6=L[6].a,s7=L[7].a;
+  const order=Array.from({length:34},(_,i)=>i).filter(i=>i!==27);let n=0;
+  order.forEach((ic,k)=>{const a=s5+1.0+k*.085;const p=P(step(t),a,.17);if(t>=a)n++;const g=I('ic'+ic+'i');
+    $$('circle,path',g).forEach(e=>e.setAttribute('fill',p>.5?INK:'none'));tr(g,`scale(${p>0&&p<1?1.25:1})`)});
+  I('n33v').textContent=n;
+  const dim=P(t,s7,.2);for(let i=0;i<34;i++)I('ic'+i).style.opacity=i===27?1:1-dim*.8;
+  const odd=E.outBack(P(t,s7+.2,.35));tr('ic27i',`scale(${1+odd*.8})`);
+  I('n33').style.opacity=1-dim;
+  bubIn('bCerita',t,s5+4.3,-1,s7-.1);reveal(I('bCerita'),t,s5+4.3,.05,.4);
+  bubIn('nt1',t,s6+.05,-4,s7-.1);bubIn('nt2',t,s6+1.15,3,s7-.1);bubIn('nt3',t,s6+2.65,-2,s7-.1);
+  bubIn('bSatu',t,s7,-1.5);reveal(I('bSatu'),t,s7,.05,.4);
+  bubIn('nt4',t,s7+1.25,1.5);
+}
+function renderReplay(t){
+  const u=2.0+Math.max(0,t-F2)*FS;renderShapesFilm('r',u,clamp((t-F2)*3));
+  bubIn('bOtak',t,L[8].a+.1,-1.5);reveal(I('bOtak'),t,L[8].a+.1,.05,.4);
+}
+function renderThink(t){
+  const s=L[8].a;foot('pThink','think',s+2.4,t);
+  bubIn('bIsi',t,s+2.72,1);reveal(I('bIsi'),t,s+2.72,.05,.4);
+  bubIn('sq1',t,s+3.87,-4);bubIn('sq2',t,s+4.23,3);bubIn('sq3',t,s+4.94,-2);
+  const z=lerp(1,1.06,P(t,s+2.4,4));I('pThink').style.transform=`rotate(1.5deg) scale(${z.toFixed(4)})`;
+}
+function renderBed(t){
+  const s=L[9].a,c=s+2.64;if(t<c)foot('pBed','bed1',s-.25,t);else foot('pBed','bed2',c,t);
+  const ok=P(step(t),s+.68,.2)*(1-P(step(t),c,.17));const el=I('okB');el.style.opacity=ok>0&&t<c+.17?1:0;el.style.transform=`scale(${ok<1?lerp(.4,1.05,ok):1})`;
+  drawp('okRing',E.outCubic(P(t,s+1.5,.45)));
+  bubIn('th1',t,c+.25,-3);bubIn('th2',t,c+.95,3);bubIn('th3',t,c+1.7,-2);
+  pillIn('pBedT',t,c+.1);
+}
+function renderOffice(t){
+  const s=L[10].a,s2=L[11].a,c=s2-.3;if(t<c)foot('pOff','off1',s-.3,t);else foot('pOff','off2',c,t);
+  drawp('cLine',E.inOutSine(P(t,s+.3,1.6)));drawp('cDrop',E.inOutSine(P(t,s+1.9,.7)));I('cDot').setAttribute('opacity',P(t,s+2.5,.1)*(1-P(t,s2+.9,.2)));
+  I('cDrop').style.opacity=1-P(t,s2+.9,.3);
+  drawp('cUp',E.outCubic(P(t,s2+.9,.45)));I('cDot2').setAttribute('opacity',P(t,s2+1.3,.1));
+  const st=P(step(t),s2+.3,.25);const k=I('sticky');k.style.opacity=st>0?1:0;k.style.transform=`rotate(${(-5+boil(9,t,.4).x).toFixed(2)}deg) scale(${st<1?lerp(.5,1.06,st):1})`;
+  bubIn('ob1',t,s+3.1,-3,s2+2.3);bubIn('ob2',t,s+5.1,3,s2+2.3);bubIn('ob3',t,s2+2.45,-2);
+}
+function renderEnd(t){
+  const s=L[11].b+.3,c=L[12].a;
+  bubIn('bEnd',t,s+.15,-1.5,s+2.4);reveal(I('bEnd'),t,s+.15,.07,.4);
+  const lp=P(step(t),s+2.5,.25);const lg=I('logo');lg.style.opacity=lp>0?1:0;lg.style.transform=`rotate(${(-1+boil(5,t,.4).x*.6).toFixed(2)}deg) scale(${lp<1?lerp(.5,1.05,lp):1})`;
+  const tg=P(t,s+2.9,.3);I('tagl').style.opacity=tg;I('tagl').style.transform=`translateY(${(1-E.outCubic(tg))*24}px)`;
+  const q=P(t,c-.1,.3);I('ctaQ').style.opacity=q;
+  const bp=P(step(t),c+.35,.25),tap=c+2.05,pr=P(t,tap,.1)*(1-P(t,tap+.1,.2));const b=I('ctaBtn');b.style.opacity=bp>0?1:0;
+  b.style.transform=`scale(${(bp<1?lerp(.5,1.05,bp):1)*(1-.08*pr)}) rotate(-1.5deg)`;
+  const done=t>=tap+.08;I('ctaTxt').textContent=done?'✓ FOLLOWING':'+ FOLLOW';I('ctaPill').style.background=done?'#fff':INK;I('ctaPill').style.color=done?INK:LIME;
+}
+
+// ---------------------------------------------------------------- timeline (hard cuts hidden under cut-paper wipes)
+const SC=[
+ {id:'shapes',b:L[3].a-.25,r:renderShapes},
+ {id:'proj',b:L[4].a-.25,r:renderProj},
+ {id:'aud',b:L[5].a-.25,r:renderAud},
+ {id:'result',b:L[8].a-.25,r:renderResult},
+ {id:'replay',b:L[8].a+2.62,r:renderReplay},
+ {id:'think',b:L[9].a-.25,r:renderThink},
+ {id:'bed',b:L[10].a-.25,r:renderBed},
+ {id:'office',b:L[11].b+.3,r:renderOffice},
+ {id:'end',b:DUR+1,r:renderEnd},
+];
+const WIPE_COL=[INK,LIME,INK,LIME,INK,LIME,INK,INK];
+async function renderFrame(t){
+  PEND=[];
+  $$('.scene').forEach(e=>e.style.display='none');
+  if(t<THUMB){I('thumb').style.display='block';renderThumb();$('#grain').getContext('2d').drawImage(GRAIN[0],0,0);I('wipe').style.display='none';await Promise.all(PEND);return}
+  const i=SC.findIndex(s=>t<s.b);const s=SC[i];I(s.id).style.display='block';s.r(t);
+  // wipe: an angular paper sheet sweeps up across each cut
+  let wp=null,wi=-1;for(let k=0;k<SC.length-1;k++){const b=SC[k].b;if(t>=b-.3&&t<b+.3){wp=(t-(b-.3))/.6;wi=k}}
+  const w=I('wipe');
+  if(wp===null)w.style.display='none';else{w.style.display='block';w.style.background=WIPE_COL[wi];
+    const y=lerp(1960,-2760,E.inOutCubic(wp));w.style.top=y+'px';w.style.clipPath=`polygon(0 ${4+wi%3}%, 100% 0, 100% ${96-wi%2*2}%, 0 100%)`;w.style.transform=`rotate(${wi%2?-4:4}deg)`}
+  $('#grain').getContext('2d').drawImage(GRAIN[Math.floor(t*12)%GRAIN.length],0,0);
+  await Promise.all(PEND);
+}
+window.DURATION=DUR;window.renderFrame=renderFrame;
+window.ready=(async()=>{for(const f of ['20px Anton','700 20px Int','800 20px Int','500 20px Int'])await document.fonts.load(f,'Aa1');await document.fonts.ready;build();await renderFrame(0);return true})();
+
+</script></body></html>

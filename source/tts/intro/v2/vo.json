@@ -1,0 +1,44 @@
+[
+ {
+  "at": 0.7,
+  "file": "s00.wav",
+  "dur": 2.34,
+  "text": "[softly] Setiap hari, kita bercerita."
+ },
+ {
+  "at": 4.15,
+  "file": "s01.wav",
+  "dur": 0.968,
+  "text": "[curious] Di film."
+ },
+ {
+  "at": 6.85,
+  "file": "s02.wav",
+  "dur": 0.779,
+  "text": "Di buku."
+ },
+ {
+  "at": 9.45,
+  "file": "s03.wav",
+  "dur": 1.025,
+  "text": "Di ruang rapat."
+ },
+ {
+  "at": 12.15,
+  "file": "s04.wav",
+  "dur": 1.54,
+  "text": "[playful] Bahkan di chat."
+ },
+ {
+  "at": 15.9,
+  "file": "s05.wav",
+  "dur": 2.279,
+  "text": "[warm] Dan setiap cerita... ada caranya."
+ },
+ {
+  "at": 19.05,
+  "file": "s06.wav",
+  "dur": 1.599,
+  "text": "[warm] Ini Cara Cerita."
+ }
+]

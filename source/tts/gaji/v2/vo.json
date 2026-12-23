@@ -1,0 +1,98 @@
+[
+ {
+  "at": 0.05,
+  "file": "s00.wav",
+  "dur": 2.887,
+  "text": "[curious] HRD nanya, mau gaji berapa? Kamu jawab yang mana?"
+ },
+ {
+  "at": 3.197,
+  "file": "s01.wav",
+  "dur": 1.351,
+  "text": "[casual] A. Tujuh juta."
+ },
+ {
+  "at": 4.869,
+  "file": "s02.wav",
+  "dur": 2.084,
+  "text": "[casual] B. Tujuh sampai delapan juta."
+ },
+ {
+  "at": 7.313,
+  "file": "s03.wav",
+  "dur": 4.671,
+  "text": "[playful] B kedengarannya salah, ya? Udah pasti HRD ambil yang tujuh."
+ },
+ {
+  "at": 12.344,
+  "file": "s04.wav",
+  "dur": 7.29,
+  "text": "[intrigued] Tapi waktu cara kayak gini dites, salah satunya sering dapet lebih. Dan ada satu jawaban lagi... yang malah bikin kamu rugi."
+ },
+ {
+  "at": 19.983,
+  "file": "s05.wav",
+  "dur": 6.7,
+  "text": "[curious] Petunjuknya gini. Kamu mau beli jaket. Penjualnya bilang, seratus lima puluh sampai dua ratus ribu. Kamu berani nawar seratus?"
+ },
+ {
+  "at": 27.033,
+  "file": "s06.wav",
+  "dur": 4.061,
+  "text": "[playful] Nggak enak, kan? Nah. HRD juga ngerasain itu."
+ },
+ {
+  "at": 31.495,
+  "file": "s07.wav",
+  "dur": 1.65,
+  "text": "[confident] Jawabannya, B."
+ },
+ {
+  "at": 33.495,
+  "file": "s08.wav",
+  "dur": 5.482,
+  "text": "Soalnya begitu kamu kasih kisaran, nawar di bawah angka paling kecil jadi kerasa nggak sopan."
+ },
+ {
+  "at": 39.377,
+  "file": "s09.wav",
+  "dur": 5.691,
+  "text": "[intrigued] Tapi hati-hati, ini jebakannya. Kalau kamu maunya tujuh, jangan bilang enam sampai tujuh."
+ },
+ {
+  "at": 45.418,
+  "file": "s10.wav",
+  "dur": 1.998,
+  "text": "[playful] Yang kedengeran cuma enamnya."
+ },
+ {
+  "at": 47.816,
+  "file": "s11.wav",
+  "dur": 5.187,
+  "text": "[confident] Jadi, angka yang kamu mau, taruh di paling bawah. Mau tujuh? Bilang, tujuh sampai delapan."
+ },
+ {
+  "at": 53.403,
+  "file": "s12.wav",
+  "dur": 3.897,
+  "text": "[playful] Dan jangan kejauhan. Tujuh sampai lima belas? Itu mah ngarep."
+ },
+ {
+  "at": 57.7,
+  "file": "s13.wav",
+  "dur": 3.086,
+  "text": "[warm] Simpen video ini. Siapa tahu besok kamu interview."
+ },
+ {
+  "at": 61.136,
+  "file": "s14.wav",
+  "dur": 3.391,
+  "text": "[warm] Dan kalau kamu mau omonganmu lebih didengerin, follow Cara Cerita."
+ },
+ {
+  "at": 64.927,
+  "file": "s15.wav",
+  "dur": 2.229,
+  "text": "[playful] Oke, sekarang coba lagi."
+ }
+]

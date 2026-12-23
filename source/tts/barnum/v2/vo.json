@@ -1,0 +1,98 @@
+[
+ {
+  "at": 0.05,
+  "file": "s00.wav",
+  "dur": 2.392,
+  "text": "[curious] Kasih aku lima detik. Aku tebak kepribadianmu."
+ },
+ {
+  "at": 2.792,
+  "file": "s01.wav",
+  "dur": 4.23,
+  "text": "[intrigued] Kamu kelihatan santai... tapi sebenernya sering overthinking."
+ },
+ {
+  "at": 7.372,
+  "file": "s02.wav",
+  "dur": 5.589,
+  "text": "[warm] Kamu bisa seru bareng teman, tapi kadang butuh waktu sendiri. Dan nggak semua orang ngerti itu."
+ },
+ {
+  "at": 13.311,
+  "file": "s03.wav",
+  "dur": 2.775,
+  "text": "[warm] Kamu punya potensi yang belum kamu pakai sepenuhnya."
+ },
+ {
+  "at": 16.537,
+  "file": "s04.wav",
+  "dur": 3.376,
+  "text": "[playful] Berapa yang kena? Satu? Dua? Atau semuanya?"
+ },
+ {
+  "at": 20.463,
+  "file": "s05.wav",
+  "dur": 8.026,
+  "text": "[intrigued] Tahun 1949, seorang dosen ngasih hasil tes kepribadian ke tiga puluh sembilan mahasiswanya. Tiap orang dapet hasilnya sendiri."
+ },
+ {
+  "at": 28.838,
+  "file": "s06.wav",
+  "dur": 4.493,
+  "text": "[curious] Dia nanya: seberapa akurat, dari nol sampai lima? Coba tebak, rata-ratanya berapa?"
+ },
+ {
+  "at": 33.682,
+  "file": "s07.wav",
+  "dur": 2.35,
+  "text": "[surprised] Empat koma tiga. Hampir sempurna."
+ },
+ {
+  "at": 36.432,
+  "file": "s08.wav",
+  "dur": 2.252,
+  "text": "[intrigued] Tapi mereka nggak tahu satu hal."
+ },
+ {
+  "at": 38.984,
+  "file": "s09.wav",
+  "dur": 5.025,
+  "text": "[intrigued] Semua mahasiswa dapet kalimat yang sama persis. Dicontek dari buku ramalan bintang."
+ },
+ {
+  "at": 44.459,
+  "file": "s10.wav",
+  "dur": 4.87,
+  "text": "[playful] Dan kamu... barusan dapet kalimat yang sama kayak semua orang yang nonton video ini."
+ },
+ {
+  "at": 49.68,
+  "file": "s11.wav",
+  "dur": 6.275,
+  "text": "[warm] Kalimatnya sengaja kabur. Otakmu yang ngisi detailnya, pakai hidupmu sendiri. Makanya rasanya personal."
+ },
+ {
+  "at": 56.305,
+  "file": "s12.wav",
+  "dur": 7.292,
+  "text": "[curious] Ini juga yang bikin konten zodiak, MBTI, sama tarot di FYP-mu kerasa aku banget. Zodiak kamu apa? Tulis di komen."
+ },
+ {
+  "at": 63.997,
+  "file": "s13.wav",
+  "dur": 5.369,
+  "text": "[warm] Pelajarannya buat ceritamu: kalau mau orang ngerasa dekat, kasih ruang buat mereka masukin hidupnya sendiri."
+ },
+ {
+  "at": 69.816,
+  "file": "s14.wav",
+  "dur": 6.514,
+  "text": "[warm] Oh, satu lagi. Soal potensi yang belum kamu pakai, itu beneran. Follow Cara Cerita, satu trik bercerita tiap hari."
+ },
+ {
+  "at": 76.729,
+  "file": "s15.wav",
+  "dur": 1.373,
+  "text": "[playful] Mau aku tebak lagi?"
+ }
+]

@@ -10,6 +10,20 @@ Decisions Aji made while producing Episodes 1 to 5. Follow these unless Aji says
 - **Tone:** natural, relatable, casual Indonesian, yet properly informative. Don't force it.
 - **Bio (suggested):** "Cara bercerita biar maksudmu sampai. Dari film, buku, sampai rapat kantor. Riset beneran, contoh sehari-hari." (tagline line may need updating to the new tagline).
 
+## Audience (decided after Ep 11)
+
+**Who:** people around 20 to 30 who often think "Aku udah ngomong bener, kok nggak nyampe?" Their idea gets ignored, their chat gets misread, they can't find the words to ask for something. The problem defines them, not a job, so it covers bosses, friends, partners and parents.
+
+**Promise:** cara ngomong biar didengerin (how to say it so people listen).
+
+**Every topic must pass all four:**
+1. Is it something you say or write to another person?
+2. Would most people pick the wrong answer?
+3. Can they use it today?
+4. Who would get angry? Read the lesson from the side of the person who got hurt in the story. The advice must help them, not the person who hurt them. Also check for lines that touch religion, poverty or a group's way of dressing. (Added after "Aku Janji" was finished and then dropped.)
+
+Interesting facts about the brain with no "what do I say" fail the first check (Ep 3, 5, 9 and 11, all weak). Ep 6 passed the first and failed the second.
+
 ## Episode formula
 
 1. **Hook in the first 3 seconds**, about "you", in an everyday situation. No slow intro.

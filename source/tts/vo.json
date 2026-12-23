@@ -1,0 +1,90 @@
+[
+ {
+  "at": 0.6,
+  "file": "line00.wav",
+  "dur": 3.4875833333333333,
+  "end": 4.087583333333333,
+  "slot": 5.6,
+  "text": "It's eleven at night. You tell yourself, just five more minutes."
+ },
+ {
+  "at": 5.9,
+  "file": "line01.wav",
+  "dur": 1.738375,
+  "end": 7.638375,
+  "slot": 9.0,
+  "text": "Then it's one forty-seven A M."
+ },
+ {
+  "at": 10.3,
+  "file": "line02.wav",
+  "dur": 1.2455833333333333,
+  "end": 11.545583333333333,
+  "slot": 12.0,
+  "text": "The feed never ends."
+ },
+ {
+  "at": 12.1,
+  "file": "line03.wav",
+  "dur": 2.992958333333333,
+  "end": 15.092958333333332,
+  "slot": 15.2,
+  "text": "Infinite scroll was designed in two thousand six."
+ },
+ {
+  "at": 15.3,
+  "file": "line04.wav",
+  "dur": 1.9275416666666667,
+  "end": 17.227541666666667,
+  "slot": 18.9,
+  "text": "So there's no natural place to stop."
+ },
+ {
+  "at": 19.7,
+  "file": "line05.wav",
+  "dur": 4.358291666666666,
+  "end": 24.058291666666666,
+  "slot": 24.4,
+  "text": "In the nineteen fifties, psychologist B. F. Skinner studied pigeons."
+ },
+ {
+  "at": 24.6,
+  "file": "line06.wav",
+  "dur": 3.734583333333333,
+  "end": 28.334583333333335,
+  "slot": 29.8,
+  "text": "He found that unpredictable rewards kept them pecking the longest."
+ },
+ {
+  "at": 30.3,
+  "file": "line07.wav",
+  "dur": 2.369666666666667,
+  "end": 32.669666666666664,
+  "slot": 33.6,
+  "text": "Critics compare pull-to-refresh to a slot machine."
+ },
+ {
+  "at": 33.8,
+  "file": "line08.wav",
+  "dur": 2.537333333333333,
+  "end": 36.33733333333333,
+  "slot": 36.8,
+  "text": "You pull, and you wait. Will this pull be the one?"
+ },
+ {
+  "at": 36.95,
+  "file": "line09.wav",
+  "dur": 0.8545,
+  "end": 37.804500000000004,
+  "slot": 38.8,
+  "text": "That's the hook."
+ },
+ {
+  "at": 40.0,
+  "file": "line10.wav",
+  "dur": 2.566708333333333,
+  "end": 42.56670833333333,
+  "slot": 45.5,
+  "text": "The only way to win? Stop pulling the lever."
+ }
+]

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Putus — style test</title>
+<style>
+@font-face{font-family:Pop;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+html,body{margin:0;background:#0E1030;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.cap{position:absolute;left:70px;width:860px;font:800 84px/1.08 Pop;color:#fff;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(10,8,40,.55)}
+.cap .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.cap .wi{display:inline-block}
+</style></head><body><div id="stage"></div>
+<script>
+const W=1080,H=1920,DUR=8.6;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,P=(t,a,d)=>clamp((t-a)/d);
+const E={outCubic:x=>1-Math.pow(1-x,3),inCubic:x=>x*x*x,inOutCubic:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,inOutSine:x=>-(Math.cos(Math.PI*x)-1)/2,inQuad:x=>x*x,
+  outBack:x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},outExpo:x=>x>=1?1:1-Math.pow(2,-10*x)};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const I=id=>document.getElementById(id),tr=(id,s)=>I(id).setAttribute('transform',s),at=(id,k,v)=>I(id).setAttribute(k,v);
+const INK='#1D1B2E';
+
+// ---------------------------------------------------------------- characters (flat, round)
+function him(id){return `<g id="${id}">
+  <path d="M-74,0 C-76,-72 -52,-122 0,-122 C52,-122 76,-72 74,0 Z" fill="#3E9BE0"/><path d="M0,-122 C52,-122 76,-72 74,0 L20,0 C30,-60 22,-110 0,-122Z" fill="#2F7CC0"/>
+  <path d="M-20,-122 L0,-96 L20,-122Z" fill="#F0B48C"/>
+  <circle cy="-176" r="60" fill="#F0B48C"/><path d="M28,-226 C60,-210 66,-170 56,-140 C62,-180 48,-206 28,-226Z" fill="#DE9A72"/>
+  <path d="M-62,-182 C-70,-246 58,-260 64,-188 C46,-214 6,-226 -28,-212 C-40,-206 -54,-196 -62,-182Z" fill="#2A2342"/><path d="M-6,-232 C-2,-252 18,-258 30,-250 C14,-248 6,-240 -6,-232Z" fill="#2A2342"/>
+  <ellipse cx="-20" cy="-172" rx="7" ry="9.5" fill="${INK}"/><ellipse cx="22" cy="-172" rx="7" ry="9.5" fill="${INK}"/><circle cx="-18" cy="-175" r="2.6" fill="#fff"/><circle cx="24" cy="-175" r="2.6" fill="#fff"/>
+  <ellipse cx="-36" cy="-150" rx="11" ry="6" fill="#FF7A8A" opacity=".45"/><ellipse cx="38" cy="-150" rx="11" ry="6" fill="#FF7A8A" opacity=".45"/>
+  <path d="M-10,-146 Q2,-136 14,-146" stroke="${INK}" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>`}
+function her(id){return `<g id="${id}">
+  <path d="M-72,0 C-74,-70 -52,-120 0,-120 C52,-120 74,-70 72,0 Z" fill="#F7C04A"/><path d="M0,-120 C52,-120 74,-70 72,0 L20,0 C30,-60 22,-108 0,-120Z" fill="#E3A630"/>
+  <path d="M-66,-150 C-80,-210 -50,-250 0,-250 C50,-250 80,-210 66,-150 C70,-120 40,-104 0,-104 C-40,-104 -70,-120 -66,-150Z" fill="#F2799A"/>
+  <path d="M0,-250 C50,-250 80,-210 66,-150 C70,-120 40,-104 0,-104 C30,-140 40,-220 0,-250Z" fill="#DA5F82"/>
+  <ellipse cy="-168" rx="47" ry="52" fill="#EBAA82"/>
+  <path d="M-50,-182 C-46,-226 46,-226 50,-182 C30,-204 -30,-204 -50,-182Z" fill="#F2799A"/>
+  <ellipse cx="-18" cy="-166" rx="6.5" ry="9" fill="${INK}"/><ellipse cx="18" cy="-166" rx="6.5" ry="9" fill="${INK}"/><circle cx="-16" cy="-169" r="2.4" fill="#fff"/><circle cx="20" cy="-169" r="2.4" fill="#fff"/>
+  <path d="M-30,-176 L-24,-178 M30,-176 L24,-178" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="-32" cy="-144" rx="10" ry="6" fill="#FF6F8A" opacity=".45"/><ellipse cx="32" cy="-144" rx="10" ry="6" fill="#FF6F8A" opacity=".45"/>
+  <path d="M-10,-140 Q0,-131 10,-140" stroke="${INK}" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>`}
+const HEART=s=>`<path d="M0,${8*s} C${-14*s},${-4*s} ${-12*s},${-16*s} ${-4*s},${-16*s} C0,${-16*s} 0,${-12*s} 0,${-10*s} C0,${-12*s} 0,${-16*s} ${4*s},${-16*s} C${12*s},${-16*s} ${14*s},${-4*s} 0,${8*s}Z"/>`;
+
+// ---------------------------------------------------------------- memory orbs
+// each orb: halo, a clipped little scene, a rim light; saturation filter lets it go grey
+function orb(id,r,c0,c1,inner){return `<g id="${id}"><circle r="${r*1.55}" fill="url(#halo)" id="${id}H"/>
+  <g filter="url(#ds_${id})"><clipPath id="${id}C"><circle r="${r}"/></clipPath>
+   <g clip-path="url(#${id}C)"><circle r="${r}" fill="url(#${id}G)"/>${inner}</g>
+   <path d="M${-r*.78},${-r*.42} A${r*.9},${r*.9} 0 0 1 ${r*.2},${-r*.88}" stroke="#fff" stroke-width="${r*.06}" fill="none" stroke-linecap="round" opacity=".35"/>
+   <circle r="${r}" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/></g>
+  <g id="${id}K" opacity="0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">${crack(r,id.length*7+r)}</g></g>`}
+function crack(r,seed){const R=mulberry(seed);let d='';for(let k=0;k<3;k++){let a=R()*6.28,x=Math.cos(a)*r*.1,y=Math.sin(a)*r*.1;d+=`M${x.toFixed(1)},${y.toFixed(1)}`;
+  for(let s=0;s<4;s++){a+=(R()-.5)*1.2;const l=r*.22;x+=Math.cos(a)*l;y+=Math.sin(a)*l;d+=` L${x.toFixed(1)},${y.toFixed(1)}`}}return `<path d="${d}"/>`}
+const ORBS=[
+ // id, x, y, r, gradient, scene
+ ['oC',540,960,240,['#FFC27A','#FF6F91'],`<g transform="translate(-70 210) scale(1.25)">${him('hm')}</g><g transform="translate(78 214) rotate(-6) scale(1.2)">${her('hr')}</g>
+   <g id="cHeart" fill="#FF3D6E" transform="translate(0 -150) scale(2.6)">${HEART(1)}</g>`],
+ ['o1',235,640,112,['#FFB3C7','#FF7FA6'],`<ellipse cx="0" cy="58" rx="80" ry="16" fill="#fff" opacity=".8"/><rect x="-56" y="-4" width="112" height="60" rx="10" fill="#8C5A3C"/><path d="M-56,6 C-40,20 -24,0 -8,14 C8,26 24,2 40,14 C48,20 56,10 56,10 L56,-4 L-56,-4Z" fill="#fff"/>
+   ${[-28,0,28].map(x=>`<rect x="${x-4}" y="-40" width="8" height="36" rx="3" fill="#7AD3FF"/><ellipse cx="${x}" cy="-50" rx="7" ry="11" fill="#FFD23F"/>`).join('')}`],
+ ['o2',835,650,112,['#FF9E5E','#B25AD6'],`<circle cx="30" cy="10" r="40" fill="#FFE07A"/><rect x="-120" y="10" width="240" height="120" fill="#3B3F9A"/><path d="M-120,30 L120,30 M-120,48 L120,48" stroke="#6E75D9" stroke-width="4"/><path d="M-120,66 C-60,56 40,60 120,70 L120,130 L-120,130Z" fill="#F3C98B"/>
+   <g fill="#2A1F45"><circle cx="-46" cy="14" r="8"/><rect x="-54" y="22" width="16" height="40" rx="7"/><circle cx="-24" cy="18" r="7"/><rect x="-31" y="25" width="14" height="36" rx="6"/></g>`],
+ ['o3',230,1290,106,['#9BE7D8','#3FB0B8'],`${[-30,32].map((x,i)=>`<g transform="translate(${x} 10) rotate(${i?8:-8})"><path d="M-26,-46 L26,-46 L20,50 L-20,50Z" fill="${i?'#F6D7B0':'#E9C1E8'}"/><rect x="-28" y="-54" width="56" height="12" rx="4" fill="#fff" opacity=".85"/>
+   <rect x="-3" y="-96" width="7" height="48" fill="${i?'#FF6F91':'#5B7CFA'}" transform="rotate(${i?10:-10})"/>${[-10,4,14,-2].map((px,k)=>`<circle cx="${px}" cy="${30+k%2*8}" r="6" fill="#3B2A2A"/>`).join('')}</g>`).join('')}`],
+ ['o4',845,1290,108,['#7A6BF2','#2B2A7A'],`<g stroke="#FFD9F2" stroke-width="5" fill="none"><circle cy="-6" r="62"/>${Array.from({length:8},(_,k)=>`<path d="M0,-6 L${(Math.cos(k*.785)*62).toFixed(1)},${(-6+Math.sin(k*.785)*62).toFixed(1)}"/>`).join('')}<path d="M-30,96 L0,-6 L30,96"/></g>
+   ${Array.from({length:8},(_,k)=>`<circle cx="${(Math.cos(k*.785)*62).toFixed(1)}" cy="${(-6+Math.sin(k*.785)*62).toFixed(1)}" r="10" fill="${['#FF6F91','#FFD23F','#5BE3C7','#FF9E5E'][k%4]}"/>`).join('')}`],
+];
+
+// ---------------------------------------------------------------- build
+function build(){
+  const R=mulberry(11);
+  const stars=Array.from({length:150},(_,i)=>`<circle id="st${i}" cx="${(R()*1080).toFixed(0)}" cy="${(R()*1920).toFixed(0)}" r="${(R()*2.4+.6).toFixed(1)}" fill="#fff"/>`).join('');
+  const dust=Array.from({length:40},(_,i)=>`<circle id="du${i}" r="${(R()*5+2).toFixed(1)}" fill="#BFC6FF" opacity="0"/>`).join('');
+  const grads=ORBS.map(([id,,,,c])=>`<radialGradient id="${id}G" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>
+    <filter id="ds_${id}" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix id="dm_${id}" type="saturate" values="1"/><feComponentTransfer><feFuncR id="db_${id}" type="linear" slope="1"/><feFuncG id="dg_${id}" type="linear" slope="1"/><feFuncB id="dc_${id}" type="linear" slope="1"/></feComponentTransfer></filter>`).join('');
+  const orbs=ORBS.map(([id,x,y,r,c,inner])=>id==='oC'
+    ?`<g id="${id}W" transform="translate(${x} ${y})"><circle r="${r*1.55}" fill="url(#halo)" id="oCH"/>
+       <g id="oCl"><clipPath id="oCLc"><rect x="-400" y="-400" width="400" height="800"/></clipPath><g clip-path="url(#oCLc)">${orb('oCa',r,c[0],c[1],inner.replace(/id="(\w+)"/g,'id="$1a"'))}</g></g>
+       <g id="oCr"><clipPath id="oCRc"><rect x="0" y="-400" width="400" height="800"/></clipPath><g clip-path="url(#oCRc)">${orb('oCb',r,c[0],c[1],inner.replace(/id="(\w+)"/g,'id="$1b"'))}</g></g></g>`
+    :`<g id="${id}W" transform="translate(${x} ${y})">${orb(id,r,c[0],c[1],inner)}</g>`).join('');
+  const grads2=['oCa','oCb'].map(id=>`<radialGradient id="${id}G" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#FFC27A"/><stop offset="1" stop-color="#FF6F91"/></radialGradient>
+    <filter id="ds_${id}" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix id="dm_${id}" type="saturate" values="1"/><feComponentTransfer><feFuncR id="db_${id}" type="linear" slope="1"/><feFuncG id="dg_${id}" type="linear" slope="1"/><feFuncB id="dc_${id}" type="linear" slope="1"/></feComponentTransfer></filter>`).join('');
+  const msg=(id,x,y,w,txt,side)=>`<g id="${id}" opacity="0"><rect x="${side==='r'?x-w:x}" y="${y-30}" width="${w}" height="62" rx="26" fill="${side==='r'?'#5B7CFA':'#FFFFFF'}"/>
+    <text x="${side==='r'?x-w/2:x+w/2}" y="${y+11}" text-anchor="middle" font-family="Pop" font-weight="600" font-size="24" fill="${side==='r'?'#fff':INK}">${txt}</text></g>`;
+  document.getElementById('stage').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#181A4A"/><stop offset=".55" stop-color="#2B1E5C"/><stop offset="1" stop-color="#4A2060"/></linearGradient>
+    <linearGradient id="skyCold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1430"/><stop offset="1" stop-color="#1B2748"/></linearGradient>
+    <radialGradient id="neb1"><stop offset="0" stop-color="#FF5FA2" stop-opacity=".45"/><stop offset="1" stop-color="#FF5FA2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb2"><stop offset="0" stop-color="#3FD0FF" stop-opacity=".32"/><stop offset="1" stop-color="#3FD0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop offset=".55" stop-color="#FFD9F0" stop-opacity=".28"/><stop offset="1" stop-color="#FFD9F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="phG"><stop offset="0" stop-color="#9DB8FF" stop-opacity=".55"/><stop offset="1" stop-color="#9DB8FF" stop-opacity="0"/></radialGradient>
+    ${grads}${grads2}</defs>
+    <rect width="1080" height="1920" fill="url(#sky)"/><rect id="cold" width="1080" height="1920" fill="url(#skyCold)" opacity="0"/>
+    <ellipse id="nb1" cx="180" cy="520" rx="620" ry="520" fill="url(#neb1)"/><ellipse id="nb2" cx="940" cy="1420" rx="640" ry="560" fill="url(#neb2)"/>
+    <g id="stars">${stars}</g>
+    <g id="cam">
+      <g id="ring" opacity="0" transform="translate(540 960)"><circle id="ringA" r="290" fill="none" stroke="#FFE3A3" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90)"/>
+        ${['2023','2024','2025'].map((y,k)=>{const a=-Math.PI/2+(k+1)*2*Math.PI/3-.0001;const x=Math.cos(a)*290,yy=Math.sin(a)*290;return `<g id="tk${k}" opacity="0" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)})"><circle r="14" fill="#FFE3A3"/><text x="${x>0?26:-26}" y="10" text-anchor="${x>0?'start':'end'}" font-family="Pop" font-weight="700" font-size="32" fill="#FFE3A3">${y}</text></g>`}).join('')}</g>
+      ${orbs}
+      <circle id="wave" cx="540" cy="1180" r="0" fill="none" stroke="#fff" stroke-width="30" opacity="0"/>
+      <g id="phone" opacity="0"><ellipse cx="0" cy="0" rx="420" ry="520" fill="url(#phG)" id="phGlow"/>
+        <rect x="-170" y="-300" width="340" height="600" rx="46" fill="#14162C"/><rect x="-156" y="-286" width="312" height="572" rx="36" fill="#EEEBF7"/>
+        <rect x="-156" y="-286" width="312" height="92" rx="36" fill="#FFFFFF"/><rect x="-156" y="-230" width="312" height="36" fill="#FFFFFF"/>
+        <circle cx="-110" cy="-236" r="24" fill="#F2799A"/><text x="-74" y="-226" font-family="Pop" font-weight="700" font-size="30" fill="${INK}">Sayang</text>
+        <g fill="#FF3D6E" transform="translate(58 -236) scale(1.1)">${HEART(1)}</g>
+        ${msg('m1',140,-120,262,'udah sampe rumah?','r')}${msg('m2',140,-40,262,'kok nggak dibales?','r')}
+        <g id="typ" opacity="0"><rect x="-140" y="10" width="104" height="58" rx="26" fill="#fff"/>${[0,1,2].map(k=>`<circle id="td${k}" cx="${-114+k*26}" cy="39" r="8" fill="#9A97B0"/>`).join('')}</g>
+        ${msg('m3',-140,40,230,'kita udahan ya.','l')}
+        <text id="m3t" x="-136" y="104" font-family="Pop" font-weight="600" font-size="22" fill="#8C89A3" opacity="0">02.13</text></g>
+      ${dust}
+    </g></svg>
+    <div class="cap" id="c1" style="top:290px">${words('Pacaran')} <span style="color:#FFD166">${words('3 tahun.')}</span></div>
+    <div class="cap" id="c2" style="top:290px">${words('Yang kamu ingat…')}</div>
+    <div class="cap" id="c3" style="top:270px">${words('cuma cara dia')}<br><span style="color:#FF6B86">${words('mutusin kamu.')}</span></div>`;
+}
+function words(s){return s.split(' ').map(w=>`<span class="w"><span class="wi">${w}</span></span>`).join(' ')}
+function reveal(id,t,start,st=.1){[...I(id).querySelectorAll('.wi')].forEach((w,i)=>{const p=E.outExpo(P(t,start+i*st,.5));w.style.transform=`translateY(${((1-p)*110).toFixed(1)}%)`})}
+function hide(id,t,start){const p=E.inCubic(P(t,start,.3));I(id).style.opacity=1-p;I(id).style.display=t<start-1.2&&0?'none':''}
+
+// ---------------------------------------------------------------- frame
+const T1=2.0,T2=3.15,TB=4.3; // "Yang kamu ingat", phone arrives, the break
+function setSat(id,s,b){at('dm_'+id,'values',s.toFixed(3));for(const c of ['db_','dg_','dc_'])at(c+id,'slope',b.toFixed(3))}
+function renderFrame(t){
+  // background, stars
+  const cold=E.inOutCubic(P(t,TB,1.6));at('cold','opacity',cold);at('nb1','opacity',1-cold*.8);at('nb2','opacity',1-cold*.5);
+  for(let i=0;i<150;i++){const s=I('st'+i);s.setAttribute('opacity',(.35+.65*Math.abs(Math.sin(t*(.6+i%7*.25)+i)))*(1-cold*.5))}
+  // camera: slow drift, push on the phone
+  const z=1+.035*t/T2-.06*E.inOutCubic(P(t,T2-.2,.7))+.05*E.outCubic(P(t,TB,.4))*Math.exp(-Math.max(0,t-TB-.4)*1.2);
+  const shake=t>TB&&t<TB+.5?Math.sin(t*90)*14*(1-P(t,TB,.5)):0;
+  tr('cam',`translate(${540+shake} 960) scale(${z.toFixed(4)}) translate(-540 -960)`);
+  // ring of years
+  at('ring','opacity',(P(t,.45,.2))*(1-P(t,T2-.3,.4)));at('ringA','stroke-dashoffset',(1-E.inOutCubic(P(t,.5,1.15))).toFixed(4));
+  for(let k=0;k<3;k++){const q=P(t,.5+1.15*(k+1)/3-.05,.25);at('tk'+k,'opacity',q)}
+  // orbs: bob, then make room for the phone, then crack, go grey and fall
+  const room=E.inOutCubic(P(t,T2-.25,.6));
+  ORBS.forEach(([id,x,y,r],i)=>{
+    const bob=Math.sin(t*1.3+i*1.7)*8,dx=Math.cos(t*.9+i)*4;
+    let tx=x+dx,ty=y+bob,sc=1;
+    if(id==='oC'){ty=lerp(y,690,room)+bob;sc=lerp(1,.7,room)}else{const away=[[-60,-90],[60,-70],[-50,60],[50,70]][i-1];tx+=away[0]*room;ty+=away[1]*room;sc=lerp(1,.88,room)}
+    const hit=TB+.05+Math.hypot(tx-540,ty-1180)/1400*.6,g=P(t,hit,.35),fall=E.inQuad(P(t,hit+.55+i*.08,3.2));
+    if(id==='oC'){
+      const sp=E.outCubic(P(t,hit,.9));tr('oCW',`translate(${tx} ${ty+fall*700}) scale(${sc})`);
+      tr('oCl',`translate(${-150*sp} ${30*sp}) rotate(${-14*sp})`);tr('oCr',`translate(${150*sp} ${50*sp}) rotate(${12*sp})`);
+      for(const h of ['oCa','oCb'])setSat(h,1-g,1-.35*g);at('oCH','opacity',1-g);
+      at('oCaK','opacity',0);at('oCbK','opacity',0);at('oCaH','opacity',0);at('oCbH','opacity',0);
+      const hb=1+.06*Math.max(0,Math.sin(t*6.5))*(1-g);for(const s of ['a','b'])tr('cHeart'+s,`translate(0 ${-150-12*Math.sin(t*2)}) scale(${2.6*hb})`);
+    }else{tr(id+'W',`translate(${tx} ${ty+fall*1500}) rotate(${(i%2?1:-1)*fall*40}) scale(${sc})`);setSat(id,1-g,1-.35*g);at(id+'H','opacity',1-g);at(id+'K','opacity',g)}
+  });
+  // the phone
+  const ph=P(t,T2,.35),buzz=t>T2+.1&&t<T2+.7?Math.sin(t*120)*5:0;
+  at('phone','opacity',ph>0?1:0);tr('phone',`translate(${540+buzz} ${1180+(1-E.outBack(ph))*520}) rotate(${buzz*.4})`);
+  at('m1','opacity',P(t,T2+.05,.15));at('m2','opacity',P(t,T2+.2,.15));
+  const ty_=P(t,T2+.4,.1)*(1-P(t,TB-.36,.08));at('typ','opacity',ty_);for(let k=0;k<3;k++)tr('td'+k,`translate(0 ${-6*Math.max(0,Math.sin(t*12-k*.9))})`);
+  const m3=P(t,TB-.32,.18);at('m3','opacity',m3);tr('m3',`translate(${-140} ${40}) scale(${E.outBack(m3)||.001}) translate(140 -40)`);at('m3t','opacity',P(t,TB-.1,.2));
+  at('phGlow','opacity',.7+.3*Math.sin(t*3));
+  // shock wave
+  const wv=P(t,TB,.9);at('wave','opacity',wv>0&&wv<1?(1-wv):0);at('wave','r',(E.outCubic(wv)*1500).toFixed(1));at('wave','stroke-width',(30*(1-wv)+2).toFixed(1));
+  // grey dust drifting down
+  const R=mulberry(77);for(let i=0;i<40;i++){const x0=R()*1080,y0=R()*900+300,sp=.6+R()*.8,a=TB+.3+R()*.8,q=t-a;const d=I('du'+i);
+    d.setAttribute('opacity',q>0?Math.min(.6,q)*(1-P(t,DUR-.4,.4)):0);d.setAttribute('cx',(x0+Math.sin(q*1.5+i)*30).toFixed(1));d.setAttribute('cy',(y0+q*120*sp).toFixed(1))}
+  // captions
+  I('c1').style.opacity=1-P(t,T1-.15,.2);reveal('c1',t,-.25,.18);
+  I('c2').style.opacity=P(t,T1-.1,.01)*(1-P(t,3.4,.15));reveal('c2',t,T1,.14);
+  I('c3').style.opacity=P(t,3.5,.01);reveal('c3',t,3.5,.14);
+}
+window.DURATION=DUR;window.renderFrame=renderFrame;
+window.ready=(async()=>{for(const f of ['600 20px Pop','700 20px Pop','800 20px Pop'])await document.fonts.load(f,'Aa1');await document.fonts.ready;build();renderFrame(0);return true})();
+if(location.hash.startsWith('#play'))window.ready.then(()=>{const t0=performance.now();const loop=()=>{renderFrame(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)};loop()});
+</script></body></html>
